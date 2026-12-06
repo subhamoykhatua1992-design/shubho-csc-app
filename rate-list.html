@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHUBHO CSC - Service Charge Rate List</title>
+
+    <meta name="description" content="Shubho CSC & Digital Education Centre Service Charge Rate List, Narayanpur, Namkhana.">
+
+    <meta name="theme-color" content="#092d75">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #eef6ff;
+            font-family: 'Hind Siliguri', Arial, sans-serif;
+        }
+
+        /* =================================
+           RATE LIST CONTAINER
+        ================================= */
+
+        .rate-container {
+            width: 95%;
+            max-width: 1450px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 50, 100, 0.12);
+        }
+
+        /* =================================
+           RATE LIST HEADING
+        ================================= */
+
+        .rate-heading {
+            text-align: center;
+            color: #073b83;
+            margin-bottom: 30px;
+            padding: 25px 12px;
+            background: #e1f0ff;
+            border-radius: 14px;
+            border-bottom: 5px solid #0878c9;
+        }
+
+        .rate-heading h1 {
+            font-size: 58px;
+            font-weight: 900;
+            margin: 5px 0 15px;
+            color: #073b83;
+        }
+
+        .rate-heading h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 10px 0;
+            color: #d71920;
+        }
+
+        .rate-heading p {
+            font-size: 28px;
+            font-weight: 700;
+            color: #087c3e;
+            margin: 10px 0;
+        }
+
+        /* =================================
+           SEARCH BOX
+        ================================= */
+
+        .rate-search {
+            width: 100%;
+            padding: 22px;
+            font-size: 26px;
+            font-weight: 600;
+            border: 3px solid #0878c9;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .rate-search:focus {
+            border-color: #073b83;
+            box-shadow: 0 0 8px rgba(0, 100, 200, 0.2);
+        }
+
+        /* =================================
+           RATE TABLE
+        ================================= */
+
+        .rate-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        .rate-table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+        }
+
+        .rate-table th {
+            background: #073b83;
+            color: white;
+            padding: 28px 18px;
+            font-size: 28px;
+            font-weight: 900;
+            text-align: center;
+            border: 1px solid #d5e5f5;
+        }
+
+        .rate-table td {
+            padding: 25px 18px;
+            border: 1px solid #d5e5f5;
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            color: #17365d;
+        }
+
+        .rate-table tr:nth-child(even) {
+            background: #eaf4ff;
+        }
+
+        .rate-table tr:hover {
+            background: #fff1c9;
+        }
+
+        .rate-table td:first-child {
+            font-weight: 900;
+            color: #073b83;
+        }
+
+        .rate-table td:last-child {
+            color: #087c3e;
+            font-weight: 900;
+        }
+
+        /* =================================
+           SPECIAL NOTE
+        ================================= */
+
+        .rate-note {
+            background: #fff1c9;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+            border-left: 6px solid #d69b00;
+            color: #073b83;
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           WHATSAPP BUTTON
+        ================================= */
+
+        .rate-whatsapp-box {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .rate-whatsapp {
+            display: inline-block;
+            background: #128c4a;
+            color: white;
+            padding: 22px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 26px;
+            border: 3px solid #087c3e;
+            transition: 0.3s;
+        }
+
+        .rate-whatsapp:hover {
+            background: #086b36;
+            transform: translateY(-3px);
+        }
+
+        /* =================================
+           HOME PAGE BUTTON
+        ================================= */
+
+        .home-button-box {
+            text-align: center;
+            margin: 35px auto 10px;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: #073b83;
+            color: #ffffff !important;
+            font-size: 27px;
+            font-weight: 900;
+            padding: 22px 45px;
+            border-radius: 12px;
+            text-decoration: none;
+            border: 3px solid #e5b934;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #e5b934;
+            color: #073b83 !important;
+            transform: translateY(-3px);
+        }
+
+        /* =================================
+           FOOTER LINK
+        ================================= */
+
+        .shubho-footer a {
+            text-decoration: none;
+        }
+
+        /* =================================
+           MOBILE RESPONSIVE
+        ================================= */
+
+        @media (max-width: 768px) {
+
+            .rate-container {
+                width: 96%;
+                margin: 12px auto;
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .rate-heading {
+                padding: 18px 8px;
+            }
+
+            .rate-heading h1 {
+                font-size: 34px;
+            }
+
+            .rate-heading h2 {
+                font-size: 26px;
+            }
+
+            .rate-heading p {
+                font-size: 19px;
+            }
+
+            .rate-search {
+                font-size: 19px;
+                padding: 15px;
+            }
+
+            .rate-table {
+                min-width: 850px;
+            }
+
+            .rate-table th {
+                font-size: 19px;
+                padding: 16px 12px;
+            }
+
+            .rate-table td {
+                font-size: 18px;
+                padding: 16px 12px;
+            }
+
+            .rate-note {
+                font-size: 18px;
+                padding: 16px;
+                line-height: 1.7;
+            }
+
+            .rate-whatsapp {
+                font-size: 19px;
+                padding: 16px 25px;
+            }
+
+            .home-button {
+                font-size: 19px;
+                padding: 16px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .rate-heading h1 {
+                font-size: 28px;
+            }
+
+            .rate-heading h2 {
+                font-size: 23px;
+            }
+
+            .rate-heading p {
+                font-size: 17px;
+            }
+
+            .rate-table {
+                min-width: 800px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     PREMIUM TOPBAR
+===================================== -->
+
+<div class="topbar">
+    <div class="top-inner">
+
+        <div class="top-location">
+            <span>📍</span>
+            <span>Narayanpur, Namkhana, S. 24 Parganas</span>
+        </div>
+
+        <div class="top-tagline">
+            আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
+        </div>
+
+        <div class="top-contact">
+
+            <a href="tel:8240614983">
+                <span>📞</span> 8240614983
+            </a>
+
+            <a href="mailto:subhamoykhatua1992@gmail.com">
+                <span>✉</span> subhamoykhatua1992@gmail.com
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================
+     SHUBHO CSC HEADER
+===================================== -->
+
+<header class="header">
+
+    <div class="header-csc">
+        <img src="images/csc-logo.png" alt="CSC Logo">
+    </div>
+
+    <div class="header-brand">
+
+        <div class="header-shubho">শুভ</div>
+
+        <div class="header-title">
+            <h1>CSC & DIGITAL</h1>
+            <h2>EDUCATION CENTRE</h2>
+        </div>
+
+    </div>
+
+    <div class="header-digital">
+        <img src="images/digital-india.png" alt="Digital India">
+    </div>
+
+    <div class="header-pm">
+        <img src="images/pm-photo.png" alt="PM Photo">
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     PREMIUM NAVIGATION BAR
+===================================== -->
+
+<nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰ MENU
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="index.html#home">⌂ Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#services">Our Services</a></li>
+        <li><a href="index.html#updates">Notice</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#contact">Contact Us</a></li>
+
+    </ul>
+
+    <div class="nav-search">
+
+        <input
+            type="search"
+            id="siteSearch"
+            placeholder="Search here..."
+            aria-label="Search website"
+        >
+
+        <button type="button" id="rateNavSearch">
+            🔍
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================
+     RATE LIST MAIN CONTENT
+===================================== -->
+
+<main class="rate-container">
+
+    <div class="rate-heading">
+
+        <h1>💰 SERVICE CHARGE / RATE LIST</h1>
+
+        <h2>শুভ CSC & Digital Education Centre</h2>
+
+        <p>আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র</p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <input
+        type="text"
+        id="rateSearch"
+        class="rate-search"
+        placeholder="🔍 পরিষেবার নাম লিখে খুঁজুন..."
+        aria-label="পরিষেবা খুঁজুন"
+    >
+
+
+    <!-- RATE TABLE -->
+
+    <div class="rate-table-wrapper">
+
+        <table class="rate-table" id="rateTable">
+
+            <thead>
+                <tr>
+                    <th>SL NO.</th>
+                    <th>SERVICE NAME</th>
+                    <th>GOVERNMENT FEE</th>
+                    <th>SHUBHO CSC SERVICE CHARGE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>PAN Card</td>
+                    <td>প্রযোজ্য ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Aadhaar Services</td>
+                    <td>নিয়ম অনুযায়ী</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Voter Card</td>
+                    <td>প্রযোজ্য ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Ration Card</td>
+                    <td>প্রযোজ্য ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Driving Licence</td>
+                    <td>সরকারি ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>LIC & Insurance</td>
+                    <td>পলিসি অনুযায়ী</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>7</td>
+                    <td>Printing Services</td>
+                    <td>প্রযোজ্য নয়</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>8</td>
+                    <td>Photo & CV</td>
+                    <td>প্রযোজ্য নয়</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>9</td>
+                    <td>Udyam Registration</td>
+                    <td>সরকারি পোর্টাল অনুযায়ী</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>10</td>
+                    <td>GST & ITR Services</td>
+                    <td>প্রযোজ্য ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>11</td>
+                    <td>Banking & AEPS</td>
+                    <td>নিয়ম অনুযায়ী</td>
+                    <td>প্রযোজ্য নিয়ম অনুযায়ী</td>
+                </tr>
+
+                <tr>
+                    <td>12</td>
+                    <td>Online Form Fill-up</td>
+                    <td>ফর্ম অনুযায়ী</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>13</td>
+                    <td>Land Record Services</td>
+                    <td>সরকারি ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>14</td>
+                    <td>Certificate Services</td>
+                    <td>সরকারি ফি</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+                <tr>
+                    <td>15</td>
+                    <td>Travel Services</td>
+                    <td>টিকিট অনুযায়ী</td>
+                    <td>আলাদা চার্জ</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- SPECIAL NOTE -->
+
+    <div class="rate-note">
+
+        📢 বিশেষ দ্রষ্টব্য: সরকারি ফি ও আমাদের সার্ভিস চার্জ আলাদা।
+
+        পরিষেবার ধরন অনুযায়ী চূড়ান্ত মূল্য জানানো হবে।
+
+        যেখানে সরকারি নিয়মে অতিরিক্ত সার্ভিস চার্জ নেওয়া নিষিদ্ধ,
+        সেখানে সেই নিয়মই প্রযোজ্য হবে।
+
+    </div>
+
+
+    <!-- WHATSAPP BUTTON -->
+
+    <div class="rate-whatsapp-box">
+
+        <a
+            class="rate-whatsapp"
+            href="https://wa.me/918240614983"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            WhatsApp-এ যোগাযোগ করুন
+        </a>
+
+    </div>
+
+
+    <!-- HOME PAGE BUTTON -->
+
+    <div class="home-button-box">
+
+        <a href="index.html" class="home-button">
+            ← HOME PAGE-এ ফিরে যান
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================
+     PREMIUM HORIZONTAL FOOTER
+===================================== -->
+
+<footer class="shubho-footer" id="contact">
+
+    <div class="shubho-footer-main">
+
+        <!-- BRAND -->
+
+        <div class="sf-brand">
+
+            <div class="sf-logo">CSC</div>
+
+            <div class="sf-brand-text">
+                <h2>শুভ <span>CSC</span></h2>
+                <p>& DIGITAL EDUCATION CENTRE</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div class="sf-contact sf-address">
+
+            <span class="sf-icon">📍</span>
+
+            <p>
+                <strong>Narayanpur, Namkhana</strong>
+                <small>South 24 Parganas, WB</small>
+            </p>
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="sf-contact">
+
+            <span class="sf-icon">📞</span>
+
+            <p>
+                <a href="tel:8240614983">8240614983</a>
+            </p>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="sf-contact sf-email">
+
+            <span class="sf-icon">✉</span>
+
+            <p>
+                <a href="mailto:subhamoykhatua1992@gmail.com">
+                    subhamoykhatua1992@gmail.com
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- SOCIAL -->
+
+        <div class="sf-social">
+
+            <strong>Follow Us :</strong>
+
+            <div class="sf-social-icons">
+
+                <a
+                    href="#"
+                    class="sf-facebook"
+                    aria-label="Facebook"
+                >f</a>
+
+                <a
+                    href="https://youtube.com/@shubhocsc?si=K8mepNFyhqL0RpK2"
+                    class="sf-youtube"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                >▶</a>
+
+                <a
+                    href="https://t.me/ShubhoCSCDigitalEducationCentre"
+                    class="sf-telegram"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Telegram"
+                >✈</a>
+
+                <a
+                    href="https://wa.me/918240614983"
+                    class="sf-whatsapp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                >☏</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM BAR -->
+
+    <div class="shubho-footer-bottom">
+
+        <span>
+            © 2026 Shubho CSC & Digital Education Centre. All Rights Reserved.
+        </span>
+
+        <span>
+            Designed with ❤️ for Digital India
+        </span>
+
+        <span>
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms & Conditions</a> |
+            <a href="#">Disclaimer</a>
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     FLOATING WHATSAPP BUTTON
+===================================== -->
+
+<a
+    href="https://wa.me/918240614983"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+>
+
+    <img
+        class="whatsapp-logo"
+        src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+        alt="WhatsApp"
+    >
+
+    <span class="whatsapp-content">
+
+        <strong>Chat with us</strong>
+
+        <small>দ্রুত সেবার জন্য</small>
+
+        <span class="whatsapp-status">
+            <i></i>
+            Online
+        </span>
+
+    </span>
+
+</a>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="script.js"></script>
+
+<script>
+
+    /* MOBILE NAVIGATION */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+        });
+    }
+
+
+    /* RATE LIST SEARCH */
+
+    const rateSearch = document.getElementById("rateSearch");
+
+    rateSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+
+        document.querySelectorAll("#rateTable tbody tr").forEach(row => {
+
+            const rowText = row.innerText.toLowerCase();
+
+            row.style.display =
+                rowText.includes(searchValue) ? "" : "none";
+
+        });
+
+    });
+
+
+    /* NAVIGATION SEARCH */
+
+    const rateNavSearch = document.getElementById("rateNavSearch");
+    const siteSearch = document.getElementById("siteSearch");
+
+    if (rateNavSearch && siteSearch) {
+
+        rateNavSearch.addEventListener("click", function () {
+
+            const value = siteSearch.value.trim();
+
+            if (value) {
+                window.location.href =
+                    "index.html#services";
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

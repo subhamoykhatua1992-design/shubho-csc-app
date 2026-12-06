@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#073b83">
+    <title>SHUBHO CSC & Digital Education Centre | Narayanpur, Namkhana</title>
+
+    <meta name="description" content="Shubho CSC & Digital Education Centre, Narayanpur, Namkhana. PAN Card, Aadhaar, Voter, Banking, Insurance, Printing and Digital Education Services.">
+
+    <meta name="keywords" content="Shubho CSC, CSC Centre Namkhana, PAN Card, Aadhaar, Voter Card, Banking, Insurance, Digital Services">
+
+    <meta name="author" content="Subhamoy Khatua">
+    <meta name="theme-color" content="#092d75">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================
+     PREMIUM TOPBAR
+===================================== -->
+
+<div class="topbar">
+    <div class="top-inner">
+
+        <div class="top-location">
+            <span>📍</span>
+            <span>Narayanpur, Namkhana, S. 24 Parganas</span>
+        </div>
+
+        <div class="top-tagline">
+            আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
+        </div>
+
+        <div class="top-contact">
+
+            <a href="tel:8240614983">
+                <span>📞</span> 8240614983
+            </a>
+
+            <a href="mailto:subhamoykhatua1992@gmail.com">
+                <span>✉</span> subhamoykhatua1992@gmail.com
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =====================================
+     SHUBHO CSC HEADER
+===================================== -->
+
+<header class="header">
+
+    <div class="header-csc">
+        <img src="images/csc-logo.png" alt="CSC Logo">
+    </div>
+
+    <div class="header-brand">
+
+        <div class="header-shubho">শুভ</div>
+
+        <div class="header-title">
+            <h1>CSC & DIGITAL</h1>
+            <h2>EDUCATION CENTRE</h2>
+        </div>
+
+    </div>
+
+    <div class="header-digital">
+        <img src="images/digital-india.png" alt="Digital India">
+    </div>
+
+    <div class="header-pm">
+        <img src="images/pm-photo.png" alt="PM Photo">
+    </div>
+
+</header>
+
+<!-- =====================================
+     PREMIUM NAVIGATION BAR
+===================================== -->
+
+<nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰ MENU
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="#home">⌂ Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#updates">Notice</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+
+    </ul>
+
+    <!-- NAVBAR SEARCH -->
+    <div class="nav-search">
+
+        <input
+            type="search"
+            id="siteSearch"
+            placeholder="Search here..."
+            aria-label="Search website"
+        >
+
+        <button type="button" onclick="searchWebsite()">
+            🔍
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================
+     5 IMAGE HERO BANNER SLIDER
+===================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-slider">
+
+        <img
+            src="images/Banner/banner1.jpg"
+            class="hero-slide active"
+            alt="Welcome to SHUBHO CSC"
+        >
+
+        <img
+            src="images/Banner/banner2.jpg"
+            class="hero-slide"
+            alt="PAN Aadhaar Services"
+        >
+
+        <img
+            src="images/Banner/banner3.jpg"
+            class="hero-slide"
+            alt="Digital Banking Services"
+        >
+
+        <img
+            src="images/Banner/banner4.jpg"
+            class="hero-slide"
+            alt="Motor Insurance Services"
+        >
+
+        <img
+            src="images/Banner/banner5.jpg"
+            class="hero-slide"
+            alt="Digital Education Services"
+        >
+
+        <button
+            class="slider-arrow left-arrow"
+            onclick="prevSlide()"
+            aria-label="Previous banner"
+        >❮</button>
+
+        <button
+            class="slider-arrow right-arrow"
+            onclick="nextSlide()"
+            aria-label="Next banner"
+        >❯</button>
+
+    </div>
+
+</section>
+
+<!-- NOTICE BAR START -->
+<div class="notice-bar">
+    <div class="notice-label">📢 NOTICE</div>
+
+    <div class="notice-window">
+        <div class="notice-track">
+            <div class="notice-content">
+                <span>নতুন PAN Card আবেদন চলছে</span>
+                <span>★ Aadhaar সংক্রান্ত পরিষেবা উপলব্ধ</span>
+                <span>★ Voter Card আবেদন ও সংশোধন</span>
+                <span>★ Ration Card পরিষেবা</span>
+                <span>★ LIC ও Motor Insurance পরিষেবা</span>
+            </div>
+
+            <div class="notice-content" aria-hidden="true">
+                <span>নতুন PAN Card আবেদন চলছে</span>
+                <span>★ Aadhaar সংক্রান্ত পরিষেবা উপলব্ধ</span>
+                <span>★ Voter Card আবেদন ও সংশোধন</span>
+                <span>★ Ration Card পরিষেবা</span>
+                <span>★ LIC ও Motor Insurance পরিষেবা</span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- NOTICE BAR END -->
+
+
+<!-- =====================================
+     SHUBHO CSC - 16 DIGITAL SERVICES
+===================================== -->
+
+<section class="services-section" id="services">
+
+    <div class="services-heading">
+
+        <div class="shubho-brand-box">
+            ✦ SHUBHO CSC ✦
+        </div>
+
+        <div class="services-title-box">
+            <h2>Our Digital Services</h2>
+        </div>
+
+        <p>
+            আপনার প্রয়োজনীয় সকল ডিজিটাল পরিষেবা
+            <strong>এখন এক ঠিকানায়।</strong>
+        </p>
+
+        <div class="services-heading-bottom">
+            <span>বিশ্বাস</span>
+            <span>•</span>
+            <span>গুণমান</span>
+            <span>•</span>
+            <span>পরিষেবা</span>
+        </div>
+
+    </div>
+
+    <div class="services-grid" id="servicesGrid"></div>
+
+</section>
+
+
+<!-- =====================================
+     NOTICE, GALLERY & QUICK LINKS
+===================================== -->
+
+<section class="information-grid">
+
+    <!-- NOTICE -->
+<div class="info-panel" id="updates">
+
+    <div class="panel-heading">
+        <span>📢 Latest Updates & Notice</span>
+        <a href="#updates">View All →</a>
+    </div>
+
+    <div class="notice-list">
+        <!-- Firebase থেকে Admin Panel-এর Published News এখানে আসবে -->
+    </div>
+
+</div>
+    <!-- =====================================
+         AUTO PHOTO GALLERY
+    ===================================== -->
+
+    <div class="info-panel gallery-section" id="gallery">
+
+        <div class="panel-heading gallery-heading">
+
+            <span>📸 Photo Gallery</span>
+
+            <small>আমাদের পরিষেবা কেন্দ্রের কিছু বিশেষ মুহূর্ত</small>
+
+        </div>
+
+        <div class="gallery-slider">
+
+            <img
+                src="images/Gallery/gallery1.jpg"
+                class="gallery-slide active"
+                alt="Gallery Photo 1"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <img
+                src="images/Gallery/gallery2.jpg"
+                class="gallery-slide"
+                alt="Gallery Photo 2"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <img
+                src="images/Gallery/gallery3.jpg"
+                class="gallery-slide"
+                alt="Gallery Photo 3"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <img
+                src="images/Gallery/gallery4.jpg"
+                class="gallery-slide"
+                alt="Gallery Photo 4"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <img
+                src="images/Gallery/gallery5.jpg"
+                class="gallery-slide"
+                alt="Gallery Photo 5"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <img
+                src="images/Gallery/gallery6.jpg"
+                class="gallery-slide"
+                alt="Gallery Photo 6"
+                onclick="openGalleryFullscreen(this)"
+            >
+
+            <button
+                class="gallery-prev"
+                onclick="galleryPrev()"
+                aria-label="Previous gallery photo"
+            >❮</button>
+
+            <button
+                class="gallery-next"
+                onclick="galleryNext()"
+                aria-label="Next gallery photo"
+            >❯</button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- QUICK LINKS -->
+    <div class="info-panel" id="quicklinks">
+
+        <div class="panel-heading">
+            <span>🔗 Quick Links</span>
+        </div>
+
+        <div class="quick-list">
+
+            <a
+                href="https://www.csc.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ♟ Check Application Status <b>›</b>
+            </a>
+
+            <a
+                href="https://uidai.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                ♟ Aadhaar Services <b>›</b>
+            </a>
+
+            <a href="rate-list.html">
+                💰 Service Charge / Rate List <b>›</b>
+            </a>
+
+            <!-- UPI PAYMENT -->
+<a href="#" onclick="
+navigator.clipboard.writeText('8240614983@kotakbank')
+.then(() => alert('UPI ID Copied: 8240614983@kotakbank'))
+.catch(() => alert('আমাদের UPI ID: 8240614983@kotakbank'));
+return false;">
+    💳 UPI Payment <b>›</b>
+</a>
+
+<!-- QR PAYMENT -->
+<a href="#" onclick="document.getElementById('paymentQR').style.display='flex'; return false;">
+    ▦ QR Payment <b>›</b>
+</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     WHY CHOOSE US & EARN ONLINE
+===================================== -->
+
+<section class="why-earn">
+
+    <!-- WHY CHOOSE US -->
+    <div class="why-panel">
+
+        <div class="why-heading">
+            <span>→</span>
+            👍 Why Choose Shubho CSC?
+            <span>→</span>
+        </div>
+
+        <div class="why-items">
+
+            <div class="why-item">
+                <strong>⚡</strong>
+                <b>Fast & Reliable Service</b>
+                <span>দ্রুত ও নির্ভরযোগ্য পরিষেবা</span>
+            </div>
+
+            <div class="why-item">
+                <strong>🤝</strong>
+                <b>Expert Support</b>
+                <span>বিশেষজ্ঞের সহায়তা</span>
+            </div>
+
+            <div class="why-item">
+                <strong>🛡️</strong>
+                <b>Secure Service</b>
+                <span>নিরাপদ ও সুরক্ষিত পরিষেবা</span>
+            </div>
+
+            <div class="why-item">
+                <strong>💰</strong>
+                <b>Affordable Price</b>
+                <span>সাশ্রয়ী মূল্যে পরিষেবা</span>
+            </div>
+
+            <div class="why-item">
+                <strong>🎧</strong>
+                <b>Online Support</b>
+                <span>অনলাইন গ্রাহক সহায়তা</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EARN ONLINE -->
+    <div class="earn-panel" id="earn">
+
+        <div>
+
+            <h2>Earn Online</h2>
+
+            <h3>with Shubho CSC</h3>
+
+            <p>Work from Home & Grow Your Income</p>
+
+            <a href="#contact">Know More →</a>
+
+        </div>
+
+        <div class="earn-graphic">
+            📈 💻 💰
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT SECTION
+===================================== -->
+
+<section class="about-section" id="about">
+
+    <h2>
+        Welcome to SHUBHO CSC & Digital Education Centre
+    </h2>
+
+    <p>
+        সরকারি ও বেসরকারি অনলাইন পরিষেবা, ডিজিটাল ব্যাংকিং,
+        বীমা, শিক্ষা এবং বিভিন্ন নাগরিক পরিষেবা এখন এক ঠিকানায়।
+        আপনার সময় ও সুবিধাকে গুরুত্ব দিয়ে আমরা প্রতিটি পরিষেবা
+        সহজ, স্বচ্ছ এবং সুশৃঙ্খলভাবে দেওয়ার চেষ্টা করি।
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     PREMIUM HORIZONTAL FOOTER
+===================================== -->
+
+<footer class="shubho-footer" id="contact">
+
+    <div class="shubho-footer-main">
+
+        <!-- BRAND -->
+        <div class="sf-brand">
+
+            <div class="sf-logo">CSC</div>
+
+            <div class="sf-brand-text">
+                <h2>শুভ <span>CSC</span></h2>
+                <p>& DIGITAL EDUCATION CENTRE</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+        <div class="sf-contact sf-address">
+
+            <span class="sf-icon">📍</span>
+
+            <p>
+                <strong>Narayanpur, Namkhana</strong>
+                <small>South 24 Parganas, WB</small>
+            </p>
+
+        </div>
+
+
+        <!-- PHONE -->
+        <div class="sf-contact">
+
+            <span class="sf-icon">📞</span>
+
+            <p>
+                <a href="tel:8240614983">8240614983</a>
+            </p>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="sf-contact sf-email">
+
+            <span class="sf-icon">✉</span>
+
+            <p>
+                <a href="mailto:subhamoykhatua1992@gmail.com">
+                    subhamoykhatua1992@gmail.com
+                </a>
+            </p>
+
+        </div>
+
+
+        
+<!-- SOCIAL -->
+<div class="sf-social">
+
+    <strong>Follow Us :</strong>
+
+    <div class="sf-social-icons">
+
+        <!-- Facebook -->
+        <a href="#"
+           class="sf-facebook"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">f</a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/@shubhocsc?si=K8mepNFyhqL0RpK2"
+           class="sf-youtube"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="YouTube">▶</a>
+
+        <!-- Telegram -->
+        <a href="https://t.me/ShubhoCSCDigitalEducationCentre"
+   class="sf-telegram"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Telegram">✈</a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/918240614983"
+           class="sf-whatsapp"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp">☏</a>
+
+    </div>
+
+</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="shubho-footer-bottom">
+
+    <span>
+        © 2026 Shubho CSC & Digital Education Centre. All Rights Reserved.
+    </span>
+
+    <span>
+        Designed with ❤️ for Digital India
+    </span>
+
+    <span>
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Disclaimer</a>
+    </span>
+
+</div>
+
+</footer>
+
+
+
+<!-- =====================================
+     SINGLE FLOATING WHATSAPP BUTTON
+===================================== -->
+
+<a
+    href="https://wa.me/918240614983"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+>
+
+    <img
+        class="whatsapp-logo"
+        src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+        alt="WhatsApp"
+    >
+
+    <span class="whatsapp-content">
+
+        <strong>Chat with us</strong>
+
+        <small>দ্রুত সেবার জন্য</small>
+
+        <span class="whatsapp-status">
+            <i></i>
+            Online
+        </span>
+
+    </span>
+
+</a>
+<!-- FULL SCREEN PHOTO VIEWER -->
+<div id="galleryFullscreen" class="gallery-fullscreen">
+
+    <button class="gallery-close" onclick="closeGalleryFullscreen()">×</button>
+
+    <button class="fullscreen-prev" onclick="fullscreenGalleryPrev()">❮</button>
+
+    <img id="fullscreenGalleryImage" src="" alt="Full Screen Gallery Photo">
+
+    <button class="fullscreen-next" onclick="fullscreenGalleryNext()">❯</button>
+
+</div>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(function () {
+        console.log("SHUBHO CSC App Ready!");
+      })
+      .catch(function (error) {
+        console.log("Service Worker Error:", error);
+      });
+  });
+}
+</script>
+<!-- PAYMENT QR POPUP -->
+<div id="paymentQR" style="
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.75);
+z-index:99999;
+justify-content:center;
+align-items:center;
+padding:20px;">
+
+    <div style="
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    max-width:350px;
+    width:100%;">
+
+        <h2>SHUBHO CSC PAYMENT</h2>
+
+        <img src="images/payment-qr.png"
+             alt="Payment QR Code"
+             style="width:100%;max-width:260px;">
+
+        <p>UPI ID: 8240614983@kotakbank</p>
+
+        <button onclick="document.getElementById('paymentQR').style.display='none'"
+        style="padding:10px 25px;background:#073b83;color:white;border:0;border-radius:8px;">
+            Close
+        </button>
+
+    </div>
+</div>
+<!-- FIREBASE HOME PAGE LATEST NEWS -->
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+async function loadHomeNews() {
+
+    const noticeList = document.querySelector(".notice-list");
+
+    if (!noticeList) return;
+
+    try {
+
+        const newsQuery = query(
+            collection(db, "news"),
+            where("published", "==", true)
+        );
+
+        const snapshot = await getDocs(newsQuery);
+
+        const newsItems = [];
+
+        snapshot.forEach(doc => {
+            newsItems.push({
+                id: doc.id,
+                ...doc.data()
+            });
+        });
+
+        // নতুন News আগে দেখাবে
+        newsItems.sort((a, b) => {
+            const dateA = a.createdAt?.toMillis?.() || 0;
+            const dateB = b.createdAt?.toMillis?.() || 0;
+            return dateB - dateA;
+        });
+
+        newsItems.forEach(news => {
+
+            const notice = document.createElement("div");
+            notice.className = "notice";
+
+            const badge = document.createElement("b");
+            badge.textContent = "NEW";
+
+            const link = document.createElement("a");
+            link.className = "notice-link";
+            link.href = "news-details.html?id=fb-" + encodeURIComponent(news.id);
+            link.textContent = news.title || "নতুন খবর";
+
+            link.style.fontSize = "20px";
+            link.style.fontWeight = "700";
+
+            const small = document.createElement("small");
+
+            if (news.createdAt?.toDate) {
+                small.textContent = news.createdAt.toDate().toLocaleDateString("en-IN");
+            } else {
+                small.textContent = "Latest Update";
+            }
+
+            notice.append(badge, link, small);
+
+            noticeList.appendChild(notice);
+
+        });
+
+    } catch (error) {
+
+        console.error("Home News Loading Error:", error);
+
+    }
+
+}
+
+loadHomeNews();
+
+</script>
+</body>
+</html>

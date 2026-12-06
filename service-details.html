@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Details | SHUBHO CSC</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .service-details-container {
+            max-width: 1100px;
+            min-height: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .service-details-title {
+            background: #073b83;
+            color: white;
+            padding: 22px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .service-details-icon {
+            font-size: 65px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .service-details-container h2 {
+            color: #073b83;
+            font-size: 28px;
+        }
+
+        .service-details-container p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #073b83;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-home:hover {
+            background: #e5b934;
+            color: #073b83;
+        }
+        /* HEADER TEXT SIZE FIX */
+.header-title h1 {
+    font-size: 30px !important;
+}
+
+.header-title h2 {
+    font-size: 20px !important;
+}
+
+.top-location,
+.top-tagline,
+.top-contact {
+    font-size: 13px !important;
+}
+
+/* FOOTER TEXT SIZE FIX */
+.shubho-footer {
+    font-size: 14px !important;
+}
+
+.sf-brand-text h2 {
+    font-size: 23px !important;
+}
+
+.sf-brand-text p {
+    font-size: 12px !important;
+}
+
+.sf-contact p,
+.sf-contact a {
+    font-size: 14px !important;
+}
+
+.sf-contact small {
+    font-size: 12px !important;
+}
+
+.sf-social strong {
+    font-size: 14px !important;
+}
+
+.shubho-footer-bottom {
+    font-size: 11px !important;
+}
+    </style>
+    
+</head>
+<!-- =====================================
+     SINGLE FLOATING WHATSAPP BUTTON
+===================================== -->
+
+<a
+    href="https://wa.me/918240614983"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+>
+
+    <img
+        class="whatsapp-logo"
+        src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+        alt="WhatsApp"
+    >
+
+    <span class="whatsapp-content">
+
+        <strong>Chat with us</strong>
+
+        <small>দ্রুত সেবার জন্য</small>
+
+        <span class="whatsapp-status">
+            <i></i>
+            Online
+        </span>
+
+    </span>
+
+</a>
+
+
+<!-- =====================================
+     PREMIUM TOPBAR
+===================================== -->
+
+<div class="topbar">
+    <div class="top-inner">
+
+        <div class="top-location">
+            <span>📍</span>
+            <span>Narayanpur, Namkhana, S. 24 Parganas</span>
+        </div>
+
+        <div class="top-tagline">
+            আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
+        </div>
+
+        <div class="top-contact">
+
+            <a href="tel:8240614983">
+                <span>📞</span> 8240614983
+            </a>
+
+            <a href="mailto:subhamoykhatua1992@gmail.com">
+                <span>✉</span> subhamoykhatua1992@gmail.com
+            </a>
+
+        </div>
+
+    </div>
+</div>
+<!-- =====================================
+     SHUBHO CSC HEADER
+===================================== -->
+
+<header class="header">
+
+    <div class="header-csc">
+        <img src="images/csc-logo.png" alt="CSC Logo">
+    </div>
+
+    <div class="header-brand">
+
+        <div class="header-shubho">শুভ</div>
+
+        <div class="header-title">
+            <h1>CSC & DIGITAL</h1>
+            <h2>EDUCATION CENTRE</h2>
+        </div>
+
+    </div>
+
+    <div class="header-digital">
+        <img src="images/digital-india.png" alt="Digital India">
+    </div>
+
+    <div class="header-pm">
+        <img src="images/pm-photo.png" alt="PM Photo">
+    </div>
+
+</header>
+
+
+<!-- PREMIUM NAVIGATION BAR -->
+<nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰ MENU
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li><a href="index.html#home">⌂ Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#services">Our Services</a></li>
+        <li><a href="index.html#updates">Notice</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#contact">Contact Us</a></li>
+
+    </ul>
+
+    <div class="nav-search">
+        <input
+            type="search"
+            id="siteSearch"
+            placeholder="Search here..."
+            aria-label="Search website"
+        >
+
+        <button type="button" onclick="searchWebsite()">
+            🔍
+        </button>
+    </div>
+
+</nav>
+
+
+<!-- SERVICE DETAILS -->
+<main class="service-details-container">
+
+    <div class="service-details-title">
+        <h1 id="serviceTitle">Service Details</h1>
+    </div>
+
+    <div class="service-details-icon" id="serviceIcon"></div>
+
+    <h2 id="serviceBengali"></h2>
+
+    <div id="serviceDescription"></div>
+
+    <!-- SERVICE IMAGE SLIDER -->
+    <section class="service-slider-section" id="serviceSlider">
+
+        <h2 id="serviceSliderHeading">Our Services</h2>
+
+        <p id="serviceSliderSubheading">সকল পরিষেবা এক জায়গায়</p>
+
+        <div class="service-slider">
+
+            <button type="button" class="service-prev"
+                onclick="changeServiceSlide(-1)">❮</button>
+
+            <img id="serviceSlideImage" src=""
+                alt="Service Image">
+
+            <div class="service-slide-info">
+                <h3 id="serviceSlideTitle"></h3>
+                <p id="serviceSlideDescription"></p>
+            </div>
+
+            <button type="button" class="service-next"
+                onclick="changeServiceSlide(1)">❯</button>
+
+        </div>
+
+            <div class="service-slide-dots"
+         id="serviceSlideDots"></div>
+
+</section>
+
+<!-- BACK TO HOME BUTTON -->
+<a href="index.html" class="back-home">
+    ← Back to Home
+</a>
+
+</main>
+
+<!-- =====================================
+     PREMIUM HORIZONTAL FOOTER
+===================================== -->
+
+<footer class="shubho-footer" id="contact">
+
+    <div class="shubho-footer-main">
+
+        <!-- BRAND -->
+        <div class="sf-brand">
+
+            <div class="sf-logo">CSC</div>
+
+            <div class="sf-brand-text">
+                <h2>শুভ <span>CSC</span></h2>
+                <p>& DIGITAL EDUCATION CENTRE</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+        <div class="sf-contact sf-address">
+
+            <span class="sf-icon">📍</span>
+
+            <p>
+                <strong>Narayanpur, Namkhana</strong>
+                <small>South 24 Parganas, WB</small>
+            </p>
+
+        </div>
+
+
+        <!-- PHONE -->
+        <div class="sf-contact">
+
+            <span class="sf-icon">📞</span>
+
+            <p>
+                <a href="tel:8240614983">8240614983</a>
+            </p>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="sf-contact sf-email">
+
+            <span class="sf-icon">✉</span>
+
+            <p>
+                <a href="mailto:subhamoykhatua1992@gmail.com">
+                    subhamoykhatua1992@gmail.com
+                </a>
+            </p>
+
+        </div>
+
+
+        
+<!-- SOCIAL -->
+<div class="sf-social">
+
+    <strong>Follow Us :</strong>
+
+    <div class="sf-social-icons">
+
+        <!-- Facebook -->
+        <a href="#"
+           class="sf-facebook"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">f</a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/@shubhocsc?si=K8mepNFyhqL0RpK2"
+           class="sf-youtube"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="YouTube">▶</a>
+
+        <!-- Telegram -->
+        <a href="https://t.me/ShubhoCSCDigitalEducationCentre"
+   class="sf-telegram"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Telegram">✈</a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/918240614983"
+           class="sf-whatsapp"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp">☏</a>
+
+    </div>
+
+</div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="shubho-footer-bottom">
+
+    <span>
+        © 2026 Shubho CSC & Digital Education Centre. All Rights Reserved.
+    </span>
+
+    <span>
+        Designed with ❤️ for Digital India
+    </span>
+
+    <span>
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms & Conditions</a> |
+        <a href="#">Disclaimer</a>
+    </span>
+
+</div>
+
+</footer>
+
+<script src="service-details.js"></script>
+
+</body>
+</html>

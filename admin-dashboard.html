@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHUBHO CSC - News Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: #f1f5fa;
+            color: #222;
+        }
+
+        header {
+            background: #073b83;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .logout {
+            background: #fff;
+            color: #073b83;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h3 {
+            color: #073b83;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 13px 0 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd4df;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .publish-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 17px 0;
+        }
+
+        .publish-row input {
+            width: auto;
+        }
+
+        .save-btn {
+            background: #073b83;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #777;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-family: inherit;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .news-item {
+            border: 1px solid #e0e5ec;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .news-item h4 {
+            color: #073b83;
+            margin-bottom: 5px;
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .news-actions button {
+            border: none;
+            padding: 8px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-family: inherit;
+        }
+
+        .edit-btn {
+            background: #e69b12;
+        }
+
+        .delete-btn {
+            background: #d93030;
+        }
+
+        #statusMessage {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 15px;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
+            .news-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>SHUBHO CSC - News Admin Panel</h2>
+        <button class="logout" id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <section class="panel">
+
+            <h3 id="formHeading">নতুন News যোগ করুন</h3>
+
+            <form id="newsForm">
+
+                <input type="hidden" id="newsId">
+
+                <label>News-এর Heading</label>
+                <input type="text" id="newsTitle" required
+                       placeholder="News-এর শিরোনাম লিখুন">
+
+                <label>News Category</label>
+                <select id="newsCategory">
+                    <option value="LIC">LIC</option>
+                    <option value="CSC">CSC</option>
+                    <option value="Aadhaar">Aadhaar</option>
+                    <option value="Voter">Voter</option>
+                    <option value="PAN">PAN</option>
+                    <option value="Government Update">Government Update</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>News Image URL</label>
+                <input type="url" id="newsImage"
+                       placeholder="ছবির URL দিন">
+
+<label>PDF Document Link</label>
+<input type="url" id="newsPDF"
+       placeholder="PDF-এর Share Link দিন">
+
+<label>Official Website / Application Link</label>
+<input type="url" id="newsLink"
+       placeholder="সরকারি Website বা Form-এর Link দিন">
+
+<label>YouTube Video Link</label>
+<input type="url" id="newsVideo"
+       placeholder="YouTube Video Link দিন">
+
+<label>অতিরিক্ত Link (ঐচ্ছিক)</label>
+<textarea id="newsExtraLinks"
+          placeholder="প্রয়োজনীয় অন্যান্য Link লিখুন"></textarea>
+
+
+                <label>ছোট বিবরণ</label>
+                <textarea id="newsSummary"
+                          placeholder="News-এর সংক্ষিপ্ত বিবরণ লিখুন"></textarea>
+
+                <label>সম্পূর্ণ News</label>
+                <textarea id="newsContent"
+                          required
+                          style="min-height:220px"
+                          placeholder="সম্পূর্ণ News এখানে লিখুন"></textarea>
+
+                <div class="publish-row">
+                    <input type="checkbox" id="newsPublished">
+                    <label for="newsPublished" style="margin:0">
+                        Publish করুন
+                    </label>
+                </div>
+
+                <button type="submit" class="save-btn" id="saveBtn">
+                    News Save করুন
+                </button>
+
+                <button type="button" class="cancel-btn"
+                        id="cancelBtn" style="display:none">
+                    Cancel Edit
+                </button>
+
+                <p id="statusMessage"></p>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h3>আপনার সব News</h3>
+
+            <div id="newsList">
+                News Loading হচ্ছে...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="admin-dashboard.js"></script>
+
+</body>
+</html>

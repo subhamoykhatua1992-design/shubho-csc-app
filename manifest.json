@@ -1,0 +1,19 @@
+
+{
+  "name": "SHUBHO CSC",
+  "short_name": "SHUBHO CSC",
+  "description": "আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#073b83",
+  "icons": [
+    {
+      "src": "images/app-icon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

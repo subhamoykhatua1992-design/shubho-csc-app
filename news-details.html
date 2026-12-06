@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SHUBHO CSC - News Details</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   NEWS PAGE MAIN DESIGN
+================================= */
+
+.news-container {
+    width: 96%;
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    min-height: 500px;
+    font-family: 'Hind Siliguri', sans-serif;
+}
+
+.news-heading {
+    color: #073b83;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #e5b934;
+    padding-bottom: 15px;
+}
+
+/* =================================
+   NEWS MENU
+================================= */
+
+.news-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.news-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    padding: 14px;
+    text-align: center;
+    background: linear-gradient(135deg, #073b83, #1265b5);
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.news-menu a:hover,
+.news-menu a.selected {
+    background: #e5b934;
+    color: #073b83;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   NEWS ARTICLE
+================================= */
+
+.news-article {
+    display: none;
+    width: 100%;
+    padding-top: 15px;
+}
+
+.news-article.active {
+    display: block !important;
+}
+
+.news-article h1 {
+    color: #073b83;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.news-date {
+    color: #777777;
+    font-size: 20px;
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   NEWS IMAGE
+================================= */
+
+.news-article img {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+    background: #f2f5fa;
+    border-radius: 12px;
+    margin: 25px auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+/* =================================
+   LARGE NEWS WRITING AREA
+================================= */
+
+.news-content {
+    width: 100%;
+    min-height: 300px;
+    font-size: 26px;
+    line-height: 2.1;
+    color: #222222;
+    text-align: justify;
+    padding: 15px 5px;
+    overflow-wrap: anywhere;
+}
+
+.news-content p {
+    font-size: 26px;
+    line-height: 2.1;
+    margin-bottom: 25px;
+}
+
+.news-content h2 {
+    color: #073b83;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 30px 0 15px;
+}
+
+.news-content h3 {
+    color: #1265b5;
+    font-size: 28px;
+    margin: 25px 0 12px;
+}
+
+.news-content a {
+    color: #073b83;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #073b83, #1265b5);
+    color: #ffffff;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 30px 0 10px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: #e5b934;
+    color: #073b83;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   EMPTY NEWS MESSAGE
+================================= */
+
+.no-news {
+    padding: 30px;
+    text-align: center;
+    font-size: 22px;
+    color: #777777;
+    background: #f4f7fb;
+    border-radius: 10px;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .news-container {
+        width: 96%;
+        margin: 15px auto;
+        padding: 18px;
+        min-height: 400px;
+    }
+
+    .news-heading {
+        font-size: 28px;
+    }
+
+    .news-menu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .news-menu a {
+        min-height: 65px;
+        font-size: 17px;
+        padding: 10px 6px;
+    }
+
+    .news-article h1 {
+        font-size: 29px;
+        line-height: 1.5;
+    }
+
+    .news-date {
+        font-size: 16px;
+    }
+
+    .news-article img {
+        max-height: 400px;
+    }
+
+    .news-content {
+        min-height: 200px;
+        font-size: 21px;
+        line-height: 2;
+        text-align: left;
+    }
+
+    .news-content p {
+        font-size: 21px;
+        line-height: 2;
+        margin-bottom: 20px;
+    }
+
+    .news-content h2 {
+        font-size: 25px;
+    }
+
+    .news-content h3 {
+        font-size: 23px;
+    }
+
+    .back-home {
+        width: 100%;
+        font-size: 17px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .news-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .news-article h1 {
+        font-size: 25px;
+    }
+
+    .news-content,
+    .news-content p {
+        font-size: 19px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+    <div class="top-inner">
+
+        <div class="top-location">
+            <span>📍</span>
+            <span>Narayanpur, Namkhana, S. 24 Parganas</span>
+        </div>
+
+        <div class="top-tagline">
+            আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
+        </div>
+
+        <div class="top-contact">
+            <a href="tel:8240614983">📞 8240614983</a>
+
+            <a href="mailto:subhamoykhatua1992@gmail.com">
+                ✉ subhamoykhatua1992@gmail.com
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-csc">
+        <img src="images/csc-logo.png" alt="CSC Logo">
+    </div>
+
+    <div class="header-brand">
+        <div class="header-shubho">শুভ</div>
+
+        <div class="header-title">
+            <h1>CSC & DIGITAL</h1>
+            <h2>EDUCATION CENTRE</h2>
+        </div>
+    </div>
+
+    <div class="header-digital">
+        <img src="images/digital-india.png" alt="Digital India">
+    </div>
+
+    <div class="header-pm">
+        <img src="images/pm-photo.png" alt="PM Photo">
+    </div>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰ MENU
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home">⌂ Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#services">Our Services</a></li>
+        <li><a href="index.html#updates">Notice</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#contact">Contact Us</a></li>
+    </ul>
+
+    <div class="nav-search">
+        <input type="search" id="siteSearch" placeholder="Search here...">
+        <button type="button" onclick="searchWebsite()">🔍</button>
+    </div>
+
+</nav>
+
+<!-- NEWS SYSTEM -->
+
+<main class="news-container">
+
+    <h1 class="news-heading">📰 Latest News & Updates</h1>
+
+    <!-- FIREBASE NEWS MENU -->
+
+    <div class="news-menu"></div>
+
+    <!-- FIREBASE NEWS ARTICLES WILL LOAD HERE -->
+
+    <div class="no-news" id="noNews">
+        News লোড হচ্ছে...
+    </div>
+
+    <a href="index.html#updates" class="back-home">
+        ← Back to Latest Updates
+    </a>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="shubho-footer" id="contact">
+
+    <div class="shubho-footer-main">
+
+        <div class="sf-brand">
+            <div class="sf-logo">CSC</div>
+
+            <div class="sf-brand-text">
+                <h2>শুভ <span>CSC</span></h2>
+                <p>& DIGITAL EDUCATION CENTRE</p>
+            </div>
+        </div>
+
+        <div class="sf-contact sf-address">
+            <span class="sf-icon">📍</span>
+            <p>
+                <strong>Narayanpur, Namkhana</strong>
+                <small>South 24 Parganas, WB</small>
+            </p>
+        </div>
+
+        <div class="sf-contact">
+            <span class="sf-icon">📞</span>
+            <p>
+                <a href="tel:8240614983">8240614983</a>
+            </p>
+        </div>
+
+        <div class="sf-contact sf-email">
+            <span class="sf-icon">✉</span>
+            <p>
+                <a href="mailto:subhamoykhatua1992@gmail.com">
+                    subhamoykhatua1992@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <div class="sf-social">
+            <strong>Follow Us :</strong>
+
+            <div class="sf-social-icons">
+
+                <a href="#" class="sf-facebook">f</a>
+
+                <a href="https://youtube.com/@shubhocsc?si=K8mepNFyhqL0RpK2"
+                   class="sf-youtube" target="_blank">▶</a>
+
+                <a href="https://t.me/ShubhoCSCDigitalEducationCentre"
+                   class="sf-telegram" target="_blank">✈</a>
+
+                <a href="https://wa.me/918240614983"
+                   class="sf-whatsapp" target="_blank">☏</a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="shubho-footer-bottom">
+
+        <span>
+            © 2026 Shubho CSC & Digital Education Centre. All Rights Reserved.
+        </span>
+
+        <span>
+            Designed with ❤️ for Digital India
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+    href="https://wa.me/918240614983"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+>
+
+    <img
+        class="whatsapp-logo"
+        src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
+        alt="WhatsApp"
+    >
+
+    <span class="whatsapp-content">
+
+        <strong>Chat with us</strong>
+
+        <small>দ্রুত সেবার জন্য</small>
+
+        <span class="whatsapp-status">
+            <i></i>
+            Online
+        </span>
+
+    </span>
+
+</a>
+
+<!-- EXISTING WEBSITE JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+<!-- FIREBASE DYNAMIC NEWS SYSTEM -->
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+
+const newsMenu = document.querySelector(".news-menu");
+const noNews = document.getElementById("noNews");
+const backButton = document.querySelector(".back-home");
+
+
+function addSafeLink(parent, url, label) {
+
+    if (!url) return;
+
+    try {
+
+        const parsed = new URL(url);
+
+        if (!["http:", "https:"].includes(parsed.protocol)) return;
+
+        const link = document.createElement("a");
+
+        link.href = parsed.href;
+        link.textContent = label;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        parent.appendChild(link);
+
+    } catch (error) {
+
+        console.warn("Invalid link:", url);
+
+    }
+
+}
+
+
+function showSelectedNews(id) {
+
+    document.querySelectorAll(".news-article").forEach(article => {
+        article.classList.remove("active");
+    });
+
+    document.querySelectorAll(".news-menu a").forEach(link => {
+        link.classList.remove("selected");
+    });
+
+    const article = document.getElementById(id);
+
+    if (article) {
+
+        article.classList.add("active");
+
+        const menuLink = document.querySelector(
+            '.news-menu a[data-news="' + id + '"]'
+        );
+
+        if (menuLink) {
+            menuLink.classList.add("selected");
+        }
+
+    }
+
+}
+
+
+async function loadFirebaseNews() {
+
+    try {
+
+        const newsQuery = query(
+            collection(db, "news"),
+            where("published", "==", true)
+        );
+
+        const snapshot = await getDocs(newsQuery);
+
+        const newsItems = [];
+
+        snapshot.forEach(item => {
+
+            newsItems.push({
+                id: item.id,
+                ...item.data()
+            });
+
+        });
+
+        // নতুন News আগে দেখাবে
+
+        newsItems.sort((a, b) => {
+
+            const dateA = a.createdAt?.toMillis?.() || 0;
+            const dateB = b.createdAt?.toMillis?.() || 0;
+
+            return dateB - dateA;
+
+        });
+
+
+        if (newsItems.length === 0) {
+
+            noNews.textContent = "এই মুহূর্তে কোনো Published News নেই।";
+
+            return;
+
+        }
+
+        noNews.style.display = "none";
+
+
+        newsItems.forEach(news => {
+
+            const id = "fb-" + news.id;
+
+            // NEWS MENU LINK
+
+            const menuLink = document.createElement("a");
+
+            menuLink.href = "?id=" + encodeURIComponent(id);
+            menuLink.dataset.news = id;
+            menuLink.textContent = news.title || "New News";
+
+            newsMenu.appendChild(menuLink);
+
+
+            // NEWS ARTICLE
+
+            const article = document.createElement("article");
+
+            article.className = "news-article";
+            article.id = id;
+
+
+            // TITLE
+
+            const heading = document.createElement("h1");
+
+            heading.textContent = news.title || "News";
+
+
+            // DATE
+
+            const date = document.createElement("div");
+
+            date.className = "news-date";
+
+            let dateText = "প্রকাশিত News";
+
+            if (news.createdAt && news.createdAt.toDate) {
+
+                dateText = "প্রকাশের তারিখ: " +
+                    news.createdAt.toDate().toLocaleDateString("bn-IN");
+
+            }
+
+            date.textContent = dateText;
+
+            article.append(heading, date);
+
+
+            // IMAGE
+
+            if (news.image) {
+
+                const image = document.createElement("img");
+
+                image.src = news.image;
+                image.alt = news.title || "News Image";
+                image.loading = "lazy";
+
+                article.appendChild(image);
+
+            }
+
+
+            // NEWS CONTENT
+
+            const content = document.createElement("div");
+
+            content.className = "news-content";
+
+
+            if (news.summary) {
+
+                const summary = document.createElement("p");
+
+                summary.textContent = news.summary;
+
+                content.appendChild(summary);
+
+            }
+
+
+            if (news.content) {
+
+                news.content.split(/\n+/).forEach(line => {
+
+                    if (line.trim()) {
+
+                        const paragraph = document.createElement("p");
+
+                        paragraph.textContent = line.trim();
+
+                        content.appendChild(paragraph);
+
+                    }
+
+                });
+
+            }
+
+
+            // PDF LINK
+
+            addSafeLink(
+                content,
+                news.pdf,
+                "📄 PDF Download / View"
+            );
+
+
+            // OFFICIAL WEBSITE LINK
+
+            addSafeLink(
+                content,
+                news.link,
+                "🌐 Official Website / Apply"
+            );
+
+
+            // YOUTUBE LINK
+
+            addSafeLink(
+                content,
+                news.video,
+                "▶ Watch YouTube Video"
+            );
+
+
+            // EXTRA LINKS
+
+            if (news.extraLinks) {
+
+                news.extraLinks.split(/\n+/).forEach(url => {
+
+                    addSafeLink(
+                        content,
+                        url.trim(),
+                        "🔗 More Information"
+                    );
+
+                });
+
+            }
+
+
+            article.appendChild(content);
+
+            backButton.before(article);
+
+        });
+
+
+        // URL থেকে News নির্বাচন
+
+        const params = new URLSearchParams(window.location.search);
+
+        const requestedId = params.get("id");
+
+        const firstNewsId = "fb-" + newsItems[0].id;
+
+        const selectedId = requestedId &&
+            document.getElementById(requestedId)
+                ? requestedId
+                : firstNewsId;
+
+        showSelectedNews(selectedId);
+
+
+        // Menu থেকে News পরিবর্তন
+
+        newsMenu.addEventListener("click", function(event) {
+
+            const link = event.target.closest("a[data-news]");
+
+            if (!link) return;
+
+            event.preventDefault();
+
+            const selected = link.dataset.news;
+
+            showSelectedNews(selected);
+
+            const newUrl = new URL(window.location.href);
+
+            newUrl.searchParams.set("id", selected);
+
+            window.history.replaceState({}, "", newUrl);
+
+            window.scrollTo({
+                top: document.querySelector(".news-container").offsetTop,
+                behavior: "smooth"
+            });
+
+        });
+
+
+    } catch (error) {
+
+        console.error("Firebase News Error:", error);
+
+        noNews.textContent =
+            "News লোড করা যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।";
+
+    }
+
+}
+
+
+loadFirebaseNews();
+
+</script>
+
+</body>
+</html>
