@@ -473,3 +473,104 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "ArrowRight") fullscreenGalleryNext();
     if (event.key === "ArrowLeft") fullscreenGalleryPrev();
 });
+
+/* =========================================
+   9. SHUBHO CSC GEMINI AI CHATBOT
+========================================= */
+
+(function () {
+
+    const toggle = document.getElementById("shubho-ai-toggle");
+    const panel = document.getElementById("shubho-ai-panel");
+    const closeBtn = document.getElementById("shubho-ai-close");
+    const form = document.getElementById("shubho-ai-form");
+    const input = document.getElementById("shubho-ai-input");
+    const messages = document.getElementById("shubho-ai-messages");
+    const sendBtn = document.getElementById("shubho-ai-send");
+
+    if (!toggle || !panel || !closeBtn || !form || !input || !messages || !sendBtn) {
+        console.warn("SHUBHO AI Chatbot HTML elements not found.");
+        return;
+    }
+
+    // Chat Window Open
+    toggle.addEventListener("click", function () {
+        panel.classList.remove("shubho-ai-hidden");
+        toggle.style.display = "none";
+        input.focus();
+    });
+
+    // Chat Window Close
+    closeBtn.addEventListener("click", function () {
+        panel.classList.add("shubho-ai-hidden");
+        toggle.style.display = "flex";
+    });
+
+    // Add Chat Message
+    function addMessage(text, type) {
+        const message = document.createElement("div");
+        message.className = "shubho-ai-message " + type;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+        return message;
+    }
+
+    // Send Message to Gemini Backend
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const userMessage = input.value.trim();
+
+        if (!userMessage) return;
+
+        addMessage(userMessage, "user");
+
+        input.value = "";
+        input.disabled = true;
+        sendBtn.disabled = true;
+
+        const loadingMessage = addMessage("উত্তর তৈরি হচ্ছে... অপেক্ষা করুন।", "bot");
+
+        try {
+
+            const response = await fetch("http://localhost:3000/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: userMessage
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "AI সার্ভারে সমস্যা হয়েছে।");
+            }
+
+            loadingMessage.textContent =
+                data.reply || "দুঃখিত, কোনো উত্তর পাওয়া যায়নি।";
+
+        } catch (error) {
+
+            console.error("SHUBHO AI CHAT ERROR:", error);
+
+            loadingMessage.classList.add("error");
+            loadingMessage.textContent =
+                "দুঃখিত! AI পরিষেবার সঙ্গে সংযোগ করা যাচ্ছে না। Backend Server চালু আছে কি না পরীক্ষা করুন।";
+
+        } finally {
+
+            input.disabled = false;
+            sendBtn.disabled = false;
+            input.focus();
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+    });
+
+})();

@@ -658,6 +658,59 @@ return false;">
 </div>
 
 <!-- =====================================
+     SHUBHO CSC AI CHATBOT
+===================================== -->
+
+<div id="shubho-ai-widget">
+
+    <button id="shubho-ai-toggle" type="button"
+        aria-label="Open SHUBHO AI Chat">
+        <span>🤖</span>
+        <strong>SHUBHO AI</strong>
+    </button>
+
+    <div id="shubho-ai-panel" class="shubho-ai-hidden">
+
+        <div class="shubho-ai-header">
+            <div>
+                <strong>🤖 SHUBHO CSC AI</strong>
+                <small>আপনার ডিজিটাল পরিষেবা সহায়ক</small>
+            </div>
+
+            <button id="shubho-ai-close" type="button"
+                aria-label="Close Chat">×</button>
+        </div>
+
+        <div id="shubho-ai-messages" aria-live="polite">
+            <div class="shubho-ai-message bot">
+                নমস্কার! শুভ CSC-তে আপনাকে স্বাগতম।
+                আমি কীভাবে আপনাকে সাহায্য করতে পারি?
+            </div>
+        </div>
+
+        <form id="shubho-ai-form">
+            <input
+                id="shubho-ai-input"
+                type="text"
+                placeholder="আপনার প্রশ্ন লিখুন..."
+                autocomplete="off"
+                maxlength="4000"
+                required
+            >
+
+            <button id="shubho-ai-send" type="submit">
+                ➤
+            </button>
+        </form>
+
+        <div class="shubho-ai-footer">
+            Powered by Gemini AI
+        </div>
+
+    </div>
+</div>
+
+<!-- =====================================
      JAVASCRIPT
 ===================================== -->
 
