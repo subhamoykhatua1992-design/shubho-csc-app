@@ -27,107 +27,103 @@
 
 <body>
 
-<!-- =====================================
-     PREMIUM TOPBAR
-===================================== -->
 
-<div class="topbar">
-    <div class="top-inner">
 
-        <div class="top-location">
-            <span>📍</span>
-            <span>Narayanpur, Namkhana, S. 24 Parganas</span>
+<!-- =========================================
+     SHUBHO CSC - PREMIUM ROYAL HEADER
+========================================= -->
+
+<header class="shubho-header">
+
+    <!-- TOP CONTACT BAR -->
+    <div class="shubho-topbar">
+
+        <div class="top-contact-item">
+            <span>☎</span>
+            <a href="tel:8240614983">8240614983</a>
         </div>
 
-        <div class="top-tagline">
-            আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
-        </div>
-
-        <div class="top-contact">
-
-            <a href="tel:8240614983">
-                <span>📞</span> 8240614983
-            </a>
-
+        <div class="top-contact-item">
+            <span>✉</span>
             <a href="mailto:subhamoykhatua1992@gmail.com">
-                <span>✉</span> subhamoykhatua1992@gmail.com
+                subhamoykhatua1992@gmail.com
             </a>
+        </div>
 
+        <div class="top-contact-item">
+            <span>📍</span>
+            <span>Narayanpur, Namkhana, South 24 Parganas</span>
+        </div>
+
+        <div class="top-india">
+            📢 Digital India • Atmanirbhar Bharat
         </div>
 
     </div>
-</div>
 
+    <!-- MAIN BRAND AREA -->
+    <div class="shubho-main-brand">
 
-<!-- =====================================
-     SHUBHO CSC HEADER
-===================================== -->
+        <div class="shubho-csc-logo">
+            <img src="images/csc-logo.png" alt="CSC Logo">
+        </div>
 
-<header class="header">
+        <div class="shubho-brand-content">
 
-    <div class="header-csc">
-        <img src="images/csc-logo.png" alt="CSC Logo">
-    </div>
+            <div class="shubho-bengali-name">শুভ</div>
 
-    <div class="header-brand">
+            <h1> CSC & DIGITAL</h1>
 
-        <div class="header-shubho">শুভ</div>
-
-        <div class="header-title">
-            <h1>CSC & DIGITAL</h1>
             <h2>EDUCATION CENTRE</h2>
+
+            <div class="shubho-tagline">
+                আপনার বিশ্বস্ত ডিজিটাল পরিষেবা কেন্দ্র
+            </div>
+
+        </div>
+
+        <div class="shubho-digital-logo">
+            <img src="images/digital-india.png" alt="Digital India">
+        </div>
+
+        <div class="shubho-pm-photo">
+            <img src="images/pm-photo.png" alt="Prime Minister">
         </div>
 
     </div>
 
-    <div class="header-digital">
-        <img src="images/digital-india.png" alt="Digital India">
-    </div>
+  
 
-    <div class="header-pm">
-        <img src="images/pm-photo.png" alt="PM Photo">
-    </div>
+    <!-- NAVIGATION -->
+    <nav class="shubho-navigation">
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰ MENU
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home" class="active">⌂ Home</a></li>
+            <li><a href="#about">♟ About Us</a></li>
+            <li><a href="#services">⚙ Services</a></li>
+            <li><a href="#updates">♟ Notice</a></li>
+            <li><a href="#gallery">▣ Gallery</a></li>
+            <li><a href="#contact">✉ Contact</a></li>
+
+        </ul>
+
+        <div class="shubho-search">
+            <input type="search" id="siteSearch"
+                   placeholder="Search...">
+            <button type="button" onclick="searchWebsite()">
+                🔍
+            </button>
+        </div>
+
+    </nav>
 
 </header>
 
-<!-- =====================================
-     PREMIUM NAVIGATION BAR
-===================================== -->
-
-<nav class="navbar">
-
-    <button class="menu-toggle" id="menuToggle">
-        ☰ MENU
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-
-        <li><a href="#home">⌂ Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Our Services</a></li>
-        <li><a href="#updates">Notice</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact Us</a></li>
-
-    </ul>
-
-    <!-- NAVBAR SEARCH -->
-    <div class="nav-search">
-
-        <input
-            type="search"
-            id="siteSearch"
-            placeholder="Search here..."
-            aria-label="Search website"
-        >
-
-        <button type="button" onclick="searchWebsite()">
-            🔍
-        </button>
-
-    </div>
-
-</nav>
 
 
 <!-- =====================================
@@ -520,6 +516,27 @@ return false;">
             </p>
 
         </div>
+
+<!-- SHUBHO CSC SHOP LOCATION MAP -->
+<div class="shubho-shop-map">
+    <h2>📍 আমাদের দোকানের অবস্থান</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=21.761406,88.236523&output=embed"
+        width="100%"
+        height="450"
+        style="border:0;"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+    <a href="https://www.google.com/maps?q=21.761406,88.236523"
+       target="_blank">
+        দোকানে যাওয়ার রাস্তা দেখুন
+    </a>
+</div>
+
 
 
         <!-- PHONE -->
