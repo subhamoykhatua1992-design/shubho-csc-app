@@ -468,6 +468,8 @@ let currentSet=0;
 let currentQuestion=0;
 let score=0;
 let answered=false;
+let currentOptions=[];
+let correctIndex=0;
 
 /* Emoji image URL from Twemoji */
 function makeQuestionImage(emoji){
@@ -510,8 +512,36 @@ function showQuestion(){
 
     const question=examSets[currentSet].questions[currentQuestion];
 
+    // সঠিক উত্তরটি আলাদা করা
+    const correctAnswer={
+        text:question[1][question[2]],
+        originalIndex:question[2]
+    };
+
+    // বাকি তিনটি ভুল উত্তর
+    const wrongAnswers=question[1]
+        .map((text,index)=>({text,originalIndex:index}))
+        .filter(item=>item.originalIndex!==question[2]);
+
+    // ভুল উত্তরগুলোর ক্রম এলোমেলো করা
+    for(let i=wrongAnswers.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [wrongAnswers[i],wrongAnswers[j]]=
+        [wrongAnswers[j],wrongAnswers[i]];
+    }
+
+    // প্রতিটি Set-এ A, B, C, D-তে সঠিক উত্তর ভাগ করা
+    const correctPosition=(currentQuestion+currentSet)%4;
+
+    currentOptions=[...wrongAnswers];
+    currentOptions.splice(correctPosition,0,correctAnswer);
+
+    correctIndex=correctPosition;
+
     questionImage.src=makeQuestionImage(question[0]);
+
     questionNumber.textContent=`Question ${currentQuestion+1} / 10`;
+
     root.querySelector("#setName").textContent=
         `Set ${currentSet+1}: ${examSets[currentSet].name}`;
 
@@ -521,6 +551,7 @@ function showQuestion(){
     feedback.textContent="";
     feedback.style.color="";
     nextButton.disabled=true;
+
     nextButton.textContent=
         currentQuestion===9 ? "See Result 🏆" : "Next Question →";
 
@@ -535,9 +566,10 @@ function showQuestion(){
         letterSpan.textContent=letter;
 
         button.appendChild(letterSpan);
-        button.appendChild(document.createTextNode(question[1][index]));
+        button.appendChild(document.createTextNode(currentOptions[index].text));
 
         button.addEventListener("click",()=>checkAnswer(index));
+
         optionsContainer.appendChild(button);
     });
 }
@@ -547,21 +579,21 @@ function checkAnswer(selectedIndex){
     if(answered)return;
     answered=true;
 
-    const question=examSets[currentSet].questions[currentQuestion];
     const buttons=optionsContainer.querySelectorAll(".option-button");
 
     buttons.forEach((button,index)=>{
         button.disabled=true;
 
-        if(index===question[2]){
+        if(index===correctIndex){
             button.classList.add("correct");
         }
-        if(index===selectedIndex && selectedIndex!==question[2]){
+
+        if(index===selectedIndex && selectedIndex!==correctIndex){
             button.classList.add("wrong");
         }
     });
 
-    if(selectedIndex===question[2]){
+    if(selectedIndex===correctIndex){
         score++;
         feedback.textContent="🎉 Right! খুব ভালো!";
         feedback.style.color="#16834a";
@@ -572,19 +604,6 @@ function checkAnswer(selectedIndex){
 
     nextButton.disabled=false;
 }
-
-/* Next question */
-nextButton.addEventListener("click",()=>{
-    if(!answered)return;
-
-    if(currentQuestion<9){
-        currentQuestion++;
-        showQuestion();
-    }else{
-        showResult();
-    }
-});
-
 /* Show result */
 function showResult(){
     questionScreen.classList.add("hidden");
