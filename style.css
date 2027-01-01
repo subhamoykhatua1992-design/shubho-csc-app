@@ -12633,25 +12633,22 @@ footer strong,
 
 #shubho-ai-toggle span {
     filter: none !important;
-}/* FIX: SHUBHO CSC DESKTOP NAVIGATION */
+}
 
+/* FINAL FIX - KEEP ONLY ONE NAVIGATION */
 @media (min-width: 769px) {
     .shubho-header .navbar {
         display: flex !important;
-        align-items: center !important;
-    }
-
-    .shubho-header .nav-links {
-        display: flex !important;
+        flex-direction: row !important;
         flex-wrap: nowrap !important;
-        align-items: center !important;
     }
 
-    .shubho-header .nav-links li {
-        display: list-item !important;
+    .shubho-header #navLinks {
+        display: flex !important;
     }
+}
 
-    .shubho-header .nav-links li a {
-        display: block !important;
-    }
+/* Hide any old navigation outside main header */
+body > .navbar {
+    display: none !important;
 }
