@@ -535,7 +535,7 @@ document.addEventListener("keydown", function(event) {
 
         try {
 
-            const response = await fetch("http://localhost:3000/api/chat", {
+            const response = await fetch("https://shubho-csc-app.onrender.com/api/chat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
