@@ -4,7 +4,7 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const { GoogleGenAI } = require("@google/genai");
 
-dotenv.config();
+dotenv.config({ path: require("path").join(__dirname, "../.env") });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
