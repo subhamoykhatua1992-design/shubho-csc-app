@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Child Exam | SHUBHO CSC</title>
+
+<style>
+/* =================================
+   SHUBHO CHILD EXAM - ISOLATED CSS
+================================= */
+
+#shubho-child-exam {
+    --primary: #244f9e;
+    --secondary: #f4b942;
+    --green: #16834a;
+    --red: #d73535;
+
+    font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
+    color: #24324a;
+    background: linear-gradient(135deg, #eef6ff, #fff9e9);
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+    box-sizing: border-box;
+}
+
+#shubho-child-exam * {
+    box-sizing: border-box;
+}
+
+#shubho-child-exam .exam-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+#shubho-child-exam .exam-header {
+    text-align: center;
+    background: linear-gradient(135deg, #244f9e, #3978cb);
+    color: white;
+    padding: 25px 15px;
+    border-radius: 20px;
+    box-shadow: 0 7px 20px #244f9e30;
+}
+
+#shubho-child-exam .exam-header h1 {
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+#shubho-child-exam .exam-header p {
+    margin: 0;
+    font-size: 16px;
+}
+
+#shubho-child-exam .back-link {
+    display: inline-block;
+    margin: 18px 0;
+    padding: 10px 18px;
+    background: white;
+    color: var(--primary);
+    border: 2px solid #dce8fa;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#shubho-child-exam .exam-card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px;
+    margin-top: 12px;
+    box-shadow: 0 5px 22px #253d6515;
+}
+
+#shubho-child-exam .section-title {
+    text-align: center;
+    font-size: 23px;
+    color: var(--primary);
+    margin: 0 0 8px;
+}
+
+#shubho-child-exam .section-subtitle {
+    text-align: center;
+    color: #65738a;
+    margin: 0 0 22px;
+}
+
+#shubho-child-exam .set-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+#shubho-child-exam .set-button {
+    border: 2px solid #d9e6fa;
+    background: #f4f8ff;
+    color: #244f9e;
+    padding: 20px 8px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#shubho-child-exam .set-button:hover {
+    background: #e3efff;
+    transform: translateY(-3px);
+}
+
+#shubho-child-exam .set-emoji {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+#shubho-child-exam .progress-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: bold;
+    color: #52647d;
+    margin-bottom: 12px;
+}
+
+#shubho-child-exam .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e8edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#shubho-child-exam .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #23a36b, #79cf74);
+    transition: width .3s;
+}
+
+#shubho-child-exam .question-text {
+    font-size: 24px;
+    text-align: center;
+    line-height: 1.6;
+    margin: 12px 0 18px;
+    color: #233e70;
+}
+
+#shubho-child-exam .question-picture {
+    width: 145px;
+    height: 125px;
+    margin: 0 auto 15px;
+    background: #fff6d9;
+    border: 2px solid #ffe5a1;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#shubho-child-exam .question-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#shubho-child-exam .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+#shubho-child-exam .option-button {
+    width: 100%;
+    min-height: 65px;
+    padding: 13px;
+    border: 2px solid #dce7f5;
+    background: #f7faff;
+    border-radius: 13px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #30466b;
+    cursor: pointer;
+    text-align: left;
+    transition: .2s;
+}
+
+#shubho-child-exam .option-button:hover:not(:disabled) {
+    background: #eaf3ff;
+    border-color: #6d9cdd;
+}
+
+#shubho-child-exam .option-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+#shubho-child-exam .option-button.correct {
+    background: #e1f7e9;
+    border-color: #20a45a;
+    color: #116b37;
+}
+
+#shubho-child-exam .option-button.wrong {
+    background: #ffe6e6;
+    border-color: #db4545;
+    color: #a51d1d;
+}
+
+#shubho-child-exam .option-letter {
+    display: inline-block;
+    background: #e3ebfa;
+    color: #244f9e;
+    border-radius: 7px;
+    padding: 4px 9px;
+    margin-right: 9px;
+}
+
+#shubho-child-exam .feedback {
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    min-height: 38px;
+    margin-top: 18px;
+}
+
+#shubho-child-exam .next-button,
+#shubho-child-exam .restart-button {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 18px auto 0;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#shubho-child-exam .next-button:disabled {
+    background: #aab5c7;
+    cursor: not-allowed;
+}
+
+#shubho-child-exam .result-box {
+    text-align: center;
+    padding: 15px 5px;
+}
+
+#shubho-child-exam .result-emoji {
+    font-size: 75px;
+    margin: 8px 0;
+}
+
+#shubho-child-exam .result-score {
+    font-size: 32px;
+    color: #16834a;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#shubho-child-exam .result-message {
+    font-size: 21px;
+    color: #465875;
+}
+
+#shubho-child-exam .hidden {
+    display: none !important;
+}
+
+#shubho-child-exam .exam-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #718097;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    #shubho-child-exam {
+        padding: 12px 9px 30px;
+    }
+
+    #shubho-child-exam .exam-header h1 {
+        font-size: 23px;
+    }
+
+    #shubho-child-exam .exam-card {
+        padding: 16px 12px;
+    }
+
+    #shubho-child-exam .set-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #shubho-child-exam .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #shubho-child-exam .question-text {
+        font-size: 21px;
+    }
+
+    #shubho-child-exam .option-button {
+        min-height: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="shubho-child-exam">
+<div class="exam-container">
+
+    <header class="exam-header">
+        <h1>🎓 শিশুদের মজার পরীক্ষা</h1>
+        <p>SHUBHO CSC & DIGITAL EDUCATION CENTRE</p>
+        <p>ছোট্ট সোনামণিদের বাংলা সাধারণ জ্ঞান</p>
+    </header>
+
+    <a href="index.html" class="back-link">← মূল ওয়েবসাইটে ফিরে যাও</a>
+
+    <!-- SET SELECTION -->
+    <section class="exam-card" id="setScreen">
+        <h2 class="section-title">🌈 পরীক্ষার সেট বেছে নাও</h2>
+        <p class="section-subtitle">প্রতিটি সেটে ১০টি সহজ প্রশ্ন আছে।</p>
+
+        <div class="set-grid">
+            <button class="set-button" data-set="0">
+                <span class="set-emoji">🐥</span>
+                Set 1
+            </button>
+
+            <button class="set-button" data-set="1">
+                <span class="set-emoji">🐘</span>
+                Set 2
+            </button>
+
+            <button class="set-button" data-set="2">
+                <span class="set-emoji">🦋</span>
+                Set 3
+            </button>
+        </div>
+    </section>
+
+    <!-- QUESTION SCREEN -->
+    <section class="exam-card hidden" id="questionScreen">
+
+        <div class="progress-area">
+            <span id="setName">Set 1</span>
+            <span id="questionNumber">Question 1 / 10</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-picture">
+            <img id="questionImage" alt="Question picture">
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+
+        <div class="options-grid" id="optionsContainer"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <button class="next-button" id="nextButton" disabled>
+            Next Question →
+        </button>
+
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="exam-card hidden" id="resultScreen">
+        <div class="result-box">
+
+            <div class="result-emoji" id="resultEmoji">🏆</div>
+
+            <h2 class="section-title">পরীক্ষা শেষ!</h2>
+
+            <div class="result-score" id="resultScore">10 / 10</div>
+
+            <p class="result-message" id="resultMessage"></p>
+
+            <button class="restart-button" id="retryButton">
+                🔄 আবার পরীক্ষা দাও
+            </button>
+
+            <button class="restart-button" id="homeButton">
+                🏠 অন্য সেট বেছে নাও
+            </button>
+
+        </div>
+    </section>
+
+    <footer class="exam-footer">
+        © SHUBHO CSC & DIGITAL EDUCATION CENTRE
+        <br>
+        শিশুদের শেখা হোক আনন্দের সঙ্গে ❤️
+    </footer>
+
+</div>
+</div>
+
+<script>
+/* =================================
+   QUESTION BANK
+================================= */
+
+const examSets = [
+
+/* SET 1 */
+[
+    {
+        q: "আমরা কোন অঙ্গ দিয়ে দেখি?",
+        img: "👀",
+        options: ["Eyes", "Ears", "Nose", "Hands"],
+        answer: 0
+    },
+    {
+        q: "সূর্যের রং কী?",
+        img: "☀️",
+        options: ["Blue", "Yellow", "Green", "Black"],
+        answer: 1
+    },
+    {
+        q: "কোন প্রাণী দুধ দেয়?",
+        img: "🐄",
+        options: ["Lion", "Cow", "Tiger", "Fox"],
+        answer: 1
+    },
+    {
+        q: "আমরা কোন অঙ্গ দিয়ে শুনি?",
+        img: "👂",
+        options: ["Eyes", "Nose", "Ears", "Legs"],
+        answer: 2
+    },
+    {
+        q: "কোন ফলটি হলুদ?",
+        img: "🍌",
+        options: ["Apple", "Banana", "Grapes", "Orange"],
+        answer: 1
+    },
+    {
+        q: "আকাশের রং কী?",
+        img: "🌤️",
+        options: ["Red", "Green", "Blue", "Black"],
+        answer: 2
+    },
+    {
+        q: "কোন প্রাণী ঘেউ ঘেউ করে?",
+        img: "🐕",
+        options: ["Cat", "Dog", "Cow", "Duck"],
+        answer: 1
+    },
+    {
+        q: "আমরা কী দিয়ে হাঁটি?",
+        img: "🦶",
+        options: ["Hands", "Eyes", "Legs", "Ears"],
+        answer: 2
+    },
+    {
+        q: "কোন ফলটি লাল হতে পারে?",
+        img: "🍎",
+        options: ["Apple", "Banana", "Coconut", "Lemon"],
+        answer: 0
+    },
+    {
+        q: "দিনের বেলায় আকাশে কী দেখা যায়?",
+        img: "☀️",
+        options: ["Sun", "Moon", "Stars", "Lamp"],
+        answer: 0
+    }
+],
+
+/* SET 2 */
+[
+    {
+        q: "কোন প্রাণীর শুঁড় আছে?",
+        img: "🐘",
+        options: ["Elephant", "Dog", "Cat", "Goat"],
+        answer: 0
+    },
+    {
+        q: "কোন পাখি কথা বলতে পারে?",
+        img: "🦜",
+        options: ["Crow", "Parrot", "Duck", "Hen"],
+        answer: 1
+    },
+    {
+        q: "আমরা কী দিয়ে গন্ধ পাই?",
+        img: "👃",
+        options: ["Eyes", "Ears", "Nose", "Hands"],
+        answer: 2
+    },
+    {
+        q: "কোন প্রাণী জলে থাকে?",
+        img: "🐟",
+        options: ["Fish", "Cow", "Horse", "Dog"],
+        answer: 0
+    },
+    {
+        q: "কোনটি একটি ফুল?",
+        img: "🌹",
+        options: ["Chair", "Rose", "Book", "Ball"],
+        answer: 1
+    },
+    {
+        q: "কোনটি একটি গৃহপালিত প্রাণী?",
+        img: "🐐",
+        options: ["Tiger", "Lion", "Goat", "Bear"],
+        answer: 2
+    },
+    {
+        q: "কোন ফলটি কমলা রঙের?",
+        img: "🍊",
+        options: ["Orange", "Grapes", "Apple", "Banana"],
+        answer: 0
+    },
+    {
+        q: "আমরা কোন অঙ্গ দিয়ে খাই?",
+        img: "👄",
+        options: ["Mouth", "Eyes", "Ears", "Nose"],
+        answer: 0
+    },
+    {
+        q: "কোনটি পান করার জন্য?",
+        img: "🥛",
+        options: ["Stone", "Milk", "Sand", "Paper"],
+        answer: 1
+    },
+    {
+        q: "কোন পাখি ডিম পাড়ে?",
+        img: "🐔",
+        options: ["Hen", "Cat", "Dog", "Cow"],
+        answer: 0
+    }
+],
+
+/* SET 3 */
+[
+    {
+        q: "কোন প্রাণী জঙ্গলের রাজা নামে পরিচিত?",
+        img: "🦁",
+        options: ["Lion", "Cow", "Goat", "Dog"],
+        answer: 0
+    },
+    {
+        q: "কোনটি একটি সবজি?",
+        img: "🥕",
+        options: ["Mango", "Carrot", "Banana", "Apple"],
+        answer: 1
+    },
+    {
+        q: "রাতে আকাশে কী দেখা যায়?",
+        img: "🌙",
+        options: ["Sun", "Moon", "Rainbow", "Cloud"],
+        answer: 1
+    },
+    {
+        q: "কোনটি একটি যানবাহন?",
+        img: "🚌",
+        options: ["Bus", "Tree", "Flower", "Bird"],
+        answer: 0
+    },
+    {
+        q: "কোন প্রাণী মিউ মিউ করে?",
+        img: "🐈",
+        options: ["Dog", "Cow", "Cat", "Duck"],
+        answer: 2
+    },
+    {
+        q: "কোনটি দিয়ে আমরা লিখি?",
+        img: "✏️",
+        options: ["Pencil", "Plate", "Spoon", "Ball"],
+        answer: 0
+    },
+    {
+        q: "কোনটি একটি রং?",
+        img: "🔴",
+        options: ["Table", "Red", "Chair", "Book"],
+        answer: 1
+    },
+    {
+        q: "কোন প্রাণী লাফায়?",
+        img: "🐸",
+        options: ["Frog", "Cow", "Fish", "Hen"],
+        answer: 0
+    },
+    {
+        q: "কোনটি একটি মিষ্টি ফল?",
+        img: "🥭",
+        options: ["Mango", "Potato", "Onion", "Chilli"],
+        answer: 0
+    },
+    {
+        q: "কোনটি দিয়ে আমরা পড়াশোনা করি?",
+        img: "📖",
+        options: ["Book", "Shoe", "Cup", "Ball"],
+        answer: 0
+    }
+]
+
+];
+
+
+/* =================================
+   EXAM LOGIC
+================================= */
+
+const root = document.getElementById("shubho-child-exam");
+
+const setScreen = root.querySelector("#setScreen");
+const questionScreen = root.querySelector("#questionScreen");
+const resultScreen = root.querySelector("#resultScreen");
+
+const questionText = root.querySelector("#questionText");
+const questionImage = root.querySelector("#questionImage");
+const optionsContainer = root.querySelector("#optionsContainer");
+const feedback = root.querySelector("#feedback");
+
+const questionNumber = root.querySelector("#questionNumber");
+const setName = root.querySelector("#setName");
+const progressFill = root.querySelector("#progressFill");
+const nextButton = root.querySelector("#nextButton");
+
+let currentSet = 0;
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+
+/* Create an image from an emoji */
+function makeQuestionImage(emoji) {
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="300" height="250"
+             viewBox="0 0 300 250">
+
+            <rect width="300" height="250"
+                  rx="25" fill="#fff6d9"/>
+
+            <text x="150" y="155"
+                  text-anchor="middle"
+                  font-size="125"
+                  font-family="Arial, sans-serif">
+                ${emoji}
+            </text>
+        </svg>
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+}
+
+
+/* Select a set */
+root.querySelectorAll(".set-button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        currentSet = Number(this.dataset.set);
+
+        currentQuestion = 0;
+        score = 0;
+
+        setScreen.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        questionScreen.classList.remove("hidden");
+
+        showQuestion();
+    });
+
+});
+
+
+/* Show question */
+function showQuestion() {
+
+    answered = false;
+
+    const question = examSets[currentSet][currentQuestion];
+
+    questionText.textContent = question.q;
+
+    questionImage.src = makeQuestionImage(question.img);
+
+    questionNumber.textContent =
+        `Question ${currentQuestion + 1} / 10`;
+
+    setName.textContent = `Set ${currentSet + 1}`;
+
+    progressFill.style.width =
+        `${(currentQuestion / 10) * 100}%`;
+
+    feedback.textContent = "";
+    feedback.style.color = "";
+
+    nextButton.disabled = true;
+
+    nextButton.textContent =
+        currentQuestion === 9
+        ? "See Result 🏆"
+        : "Next Question →";
+
+    optionsContainer.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+
+    question.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option-button";
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = letters[index];
+
+        button.appendChild(letter);
+        button.appendChild(document.createTextNode(option));
+
+        button.addEventListener("click", function() {
+            checkAnswer(index);
+        });
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+
+/* Check answer */
+function checkAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const question = examSets[currentSet][currentQuestion];
+
+    const buttons =
+        optionsContainer.querySelectorAll(".option-button");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === question.answer) {
+            button.classList.add("correct");
+        }
+
+        if (
+            index === selectedIndex &&
+            selectedIndex !== question.answer
+        ) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    if (selectedIndex === question.answer) {
+
+        score++;
+
+        feedback.textContent = "🎉 Right! খুব ভালো!";
+        feedback.style.color = "#16834a";
+
+    } else {
+
+        feedback.textContent =
+            "❌ Wrong! সঠিক উত্তরটি সবুজ রঙে দেখানো হয়েছে।";
+
+        feedback.style.color = "#d73535";
+
+    }
+
+    nextButton.disabled = false;
+
+}
+
+
+/* Next question */
+nextButton.addEventListener("click", function() {
+
+    if (!answered) return;
+
+    if (currentQuestion < 9) {
+
+        currentQuestion++;
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+});
+
+
+/* Show result */
+function showResult() {
+
+    questionScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    progressFill.style.width = "100%";
+
+    root.querySelector("#resultScore").textContent =
+        `${score} / 10`;
+
+    let emoji = "🌟";
+    let message = "খুব ভালো চেষ্টা! আবার খেলো।";
+
+    if (score === 10) {
+
+        emoji = "🏆";
+        message = "অসাধারণ! তুমি সব প্রশ্নের সঠিক উত্তর দিয়েছ!";
+
+    } else if (score >= 7) {
+
+        emoji = "🥇";
+        message = "দারুণ! তুমি খুব ভালো করেছ!";
+
+    } else if (score >= 4) {
+
+        emoji = "👏";
+        message = "বাহ! আরও একটু অনুশীলন করো।";
+
+    }
+
+    root.querySelector("#resultEmoji").textContent = emoji;
+    root.querySelector("#resultMessage").textContent = message;
+
+}
+
+
+/* Retry same set */
+root.querySelector("#retryButton").addEventListener("click", function() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    resultScreen.classList.add("hidden");
+    questionScreen.classList.remove("hidden");
+
+    showQuestion();
+
+});
+
+
+/* Go to set selection */
+root.querySelector("#homeButton").addEventListener("click", function() {
+
+    resultScreen.classList.add("hidden");
+    questionScreen.classList.add("hidden");
+    setScreen.classList.remove("hidden");
+
+});
+
+</script>
+
+</body>
+</html>
