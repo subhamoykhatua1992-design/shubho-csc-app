@@ -7,80 +7,103 @@
 <title>Child Exam | SHUBHO CSC</title>
 
 <style>
-#shubho-child-exam {
-    --primary:#244f9e;
-    font-family:"Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;
-    color:#24324a;
-    background:linear-gradient(135deg,#eef6ff,#fff9e9);
-    min-height:100vh;
-    padding:20px 12px 40px;
-    box-sizing:border-box;
+#shubho-child-exam{
+ --primary:#244f9e;
+ font-family:"Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;
+ color:#24324a;
+ background:linear-gradient(135deg,#eef6ff,#fff9e9);
+ min-height:100vh;
+ padding:20px 12px 40px;
+ box-sizing:border-box;
 }
 #shubho-child-exam *{box-sizing:border-box}
 .exam-container{max-width:850px;margin:auto}
 .exam-header{
-    text-align:center;background:linear-gradient(135deg,#244f9e,#3978cb);
-    color:white;padding:25px 15px;border-radius:20px;
-    box-shadow:0 7px 20px #244f9e30
+ text-align:center;
+ background:linear-gradient(135deg,#244f9e,#3978cb);
+ color:white;padding:25px 15px;border-radius:20px;
+ box-shadow:0 7px 20px #244f9e30;
 }
 .exam-header h1{font-size:29px;margin:0 0 8px}
 .exam-header p{margin:4px 0;font-size:16px}
 .back-link{
-    display:inline-block;margin:18px 0;padding:10px 18px;
-    background:white;color:var(--primary);border:2px solid #dce8fa;
-    border-radius:30px;text-decoration:none;font-weight:bold
+ display:inline-block;margin:18px 0;padding:10px 18px;
+ background:white;color:var(--primary);
+ border:2px solid #dce8fa;border-radius:30px;
+ text-decoration:none;font-weight:bold;
 }
 .exam-card{
-    background:white;border-radius:20px;padding:22px;
-    margin-top:12px;box-shadow:0 5px 22px #253d6515
+ background:white;border-radius:20px;padding:22px;
+ margin-top:12px;box-shadow:0 5px 22px #253d6515;
 }
-.section-title{text-align:center;font-size:23px;color:var(--primary);margin:0 0 8px}
-.section-subtitle{text-align:center;color:#65738a;margin:0 0 22px}
+.section-title{
+ text-align:center;font-size:23px;
+ color:var(--primary);margin:0 0 8px;
+}
+.section-subtitle{
+ text-align:center;color:#65738a;margin:0 0 22px;
+}
 .set-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .set-button{
-    border:2px solid #d9e6fa;background:#f4f8ff;color:#244f9e;
-    padding:16px 8px;border-radius:15px;font-size:18px;
-    font-weight:bold;cursor:pointer;transition:.2s
+ border:2px solid #d9e6fa;background:#f4f8ff;color:#244f9e;
+ padding:16px 8px;border-radius:15px;font-size:18px;
+ font-weight:bold;cursor:pointer;transition:.2s;
 }
 .set-button:hover{background:#e3efff;transform:translateY(-3px)}
 .set-emoji{display:block;font-size:35px;margin-bottom:8px}
 .progress-area{
-    display:flex;justify-content:space-between;gap:10px;
-    flex-wrap:wrap;font-weight:bold;color:#52647d;margin-bottom:12px
+ display:flex;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;font-weight:bold;color:#52647d;margin-bottom:12px;
 }
 .progress-track{
-    width:100%;height:10px;background:#e8edf5;border-radius:20px;
-    overflow:hidden;margin-bottom:20px
+ width:100%;height:10px;background:#e8edf5;
+ border-radius:20px;overflow:hidden;margin-bottom:20px;
 }
 .progress-fill{
-    height:100%;width:0%;background:linear-gradient(90deg,#23a36b,#79cf74);
-    transition:width .3s
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#23a36b,#79cf74);
+ transition:width .3s;
 }
 .question-picture{
-    width:230px;height:210px;margin:10px auto 22px;
-    background:#fff6d9;border:2px solid #ffe5a1;border-radius:20px;
-    display:flex;align-items:center;justify-content:center;padding:15px
+ width:280px;height:230px;margin:10px auto 22px;
+ background:#fff6d9;border:2px solid #ffe5a1;
+ border-radius:20px;display:flex;align-items:center;
+ justify-content:center;padding:10px;overflow:hidden;
 }
-.question-picture img{width:100%;height:100%;object-fit:contain}
+.question-picture img{
+ width:100%;height:100%;object-fit:contain;
+ border-radius:12px;
+}
 .options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .option-button{
-    width:100%;min-height:65px;padding:13px;border:2px solid #dce7f5;
-    background:#f7faff;border-radius:13px;font-size:18px;
-    font-weight:bold;color:#30466b;cursor:pointer;text-align:left
+ width:100%;min-height:65px;padding:13px;
+ border:2px solid #dce7f5;background:#f7faff;
+ border-radius:13px;font-size:18px;font-weight:bold;
+ color:#30466b;cursor:pointer;text-align:left;
 }
-.option-button:hover:not(:disabled){background:#eaf3ff;border-color:#6d9cdd}
+.option-button:hover:not(:disabled){
+ background:#eaf3ff;border-color:#6d9cdd;
+}
 .option-button:disabled{cursor:default;opacity:1}
-.option-button.correct{background:#e1f7e9;border-color:#20a45a;color:#116b37}
-.option-button.wrong{background:#ffe6e6;border-color:#db4545;color:#a51d1d}
-.option-letter{
-    display:inline-block;background:#e3ebfa;color:#244f9e;
-    border-radius:7px;padding:4px 9px;margin-right:9px
+.option-button.correct{
+ background:#e1f7e9;border-color:#20a45a;color:#116b37;
 }
-.feedback{text-align:center;font-size:23px;font-weight:bold;min-height:38px;margin-top:18px}
+.option-button.wrong{
+ background:#ffe6e6;border-color:#db4545;color:#a51d1d;
+}
+.option-letter{
+ display:inline-block;background:#e3ebfa;color:#244f9e;
+ border-radius:7px;padding:4px 9px;margin-right:9px;
+}
+.feedback{
+ text-align:center;font-size:23px;font-weight:bold;
+ min-height:38px;margin-top:18px;
+}
 .next-button,.restart-button{
-    display:block;width:100%;max-width:300px;margin:18px auto 0;
-    padding:14px;border:none;border-radius:30px;background:var(--primary);
-    color:white;font-size:18px;font-weight:bold;cursor:pointer
+ display:block;width:100%;max-width:300px;margin:18px auto 0;
+ padding:14px;border:none;border-radius:30px;
+ background:var(--primary);color:white;
+ font-size:18px;font-weight:bold;cursor:pointer;
 }
 .next-button:disabled{background:#aab5c7;cursor:not-allowed}
 .result-box{text-align:center;padding:15px 5px}
@@ -90,13 +113,13 @@
 .hidden{display:none!important}
 .exam-footer{text-align:center;margin-top:25px;color:#718097;font-size:14px}
 @media(max-width:600px){
-    #shubho-child-exam{padding:12px 9px 30px}
-    .exam-header h1{font-size:23px}
-    .exam-card{padding:16px 12px}
-    .set-grid{grid-template-columns:repeat(2,1fr)}
-    .options-grid{grid-template-columns:1fr}
-    .option-button{min-height:55px}
-    .question-picture{width:200px;height:185px}
+ #shubho-child-exam{padding:12px 9px 30px}
+ .exam-header h1{font-size:23px}
+ .exam-card{padding:16px 12px}
+ .set-grid{grid-template-columns:repeat(2,1fr)}
+ .options-grid{grid-template-columns:1fr}
+ .option-button{min-height:55px}
+ .question-picture{width:220px;height:190px}
 }
 </style>
 </head>
@@ -106,54 +129,54 @@
 <div class="exam-container">
 
 <header class="exam-header">
-    <h1>🎓 শিশুদের মজার পরীক্ষা</h1>
-    <p>SHUBHO CSC & DIGITAL EDUCATION CENTRE</p>
-    <p>ছোট্ট সোনামণিদের ছবি দেখে শেখা</p>
+ <h1>🎓 শিশুদের মজার পরীক্ষা</h1>
+ <p>SHUBHO CSC & DIGITAL EDUCATION CENTRE</p>
+ <p>ছোট্ট সোনামণিদের ছবি দেখে শেখা</p>
 </header>
 
 <a href="index.html" class="back-link">← মূল ওয়েবসাইটে ফিরে যাও</a>
 
 <section class="exam-card" id="setScreen">
-    <h2 class="section-title">🌈 পরীক্ষার সেট বেছে নাও</h2>
-    <p class="section-subtitle">প্রতিটি সেটে ১০টি ছবি-ভিত্তিক প্রশ্ন আছে।</p>
-    <div class="set-grid" id="setGrid"></div>
+ <h2 class="section-title">🌈 পরীক্ষার সেট বেছে নাও</h2>
+ <p class="section-subtitle">প্রতিটি সেটে ১০টি ছবি-ভিত্তিক প্রশ্ন আছে।</p>
+ <div class="set-grid" id="setGrid"></div>
 </section>
 
 <section class="exam-card hidden" id="questionScreen">
-    <div class="progress-area">
-        <span id="setName">Set 1</span>
-        <span id="questionNumber">Question 1 / 10</span>
-    </div>
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-    </div>
+ <div class="progress-area">
+  <span id="setName">Set 1</span>
+  <span id="questionNumber">Question 1 / 10</span>
+ </div>
+ <div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+ </div>
 
-    <div class="question-picture">
-        <img id="questionImage" alt="Picture question">
-    </div>
+ <div class="question-picture">
+  <img id="questionImage" alt="Picture question">
+ </div>
 
-    <div class="options-grid" id="optionsContainer"></div>
-    <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="options-grid" id="optionsContainer"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
 
-    <button class="next-button" id="nextButton" disabled>
-        Next Question →
-    </button>
+ <button class="next-button" id="nextButton" disabled>
+  Next Question →
+ </button>
 </section>
 
 <section class="exam-card hidden" id="resultScreen">
-    <div class="result-box">
-        <div class="result-emoji" id="resultEmoji">🏆</div>
-        <h2 class="section-title">পরীক্ষা শেষ!</h2>
-        <div class="result-score" id="resultScore">10 / 10</div>
-        <p class="result-message" id="resultMessage"></p>
-        <button class="restart-button" id="retryButton">🔄 আবার পরীক্ষা দাও</button>
-        <button class="restart-button" id="homeButton">🏠 অন্য সেট বেছে নাও</button>
-    </div>
+ <div class="result-box">
+  <div class="result-emoji" id="resultEmoji">🏆</div>
+  <h2 class="section-title">পরীক্ষা শেষ!</h2>
+  <div class="result-score" id="resultScore">10 / 10</div>
+  <p class="result-message" id="resultMessage"></p>
+  <button class="restart-button" id="retryButton">🔄 আবার পরীক্ষা দাও</button>
+  <button class="restart-button" id="homeButton">🏠 অন্য সেট বেছে নাও</button>
+ </div>
 </section>
 
 <footer class="exam-footer">
-    © SHUBHO CSC & DIGITAL EDUCATION CENTRE
-    <br>শিশুদের শেখা হোক আনন্দের সঙ্গে ❤️
+ © SHUBHO CSC & DIGITAL EDUCATION CENTRE
+ <br>শিশুদের শেখা হোক আনন্দের সঙ্গে ❤️
 </footer>
 
 </div>
@@ -161,9 +184,9 @@
 
 <script>
 /*
-প্রতিটি প্রশ্নের ফরম্যাট:
-[ছবি, [Option A, B, C, D], সঠিক উত্তরের নম্বর]
-সঠিক উত্তরের নম্বর 0 থেকে শুরু।
+QUESTION FORMAT:
+[Emoji, [Option A, B, C, D], Correct Answer Index]
+Correct Answer Index starts from 0.
 */
 
 const examSets = [
@@ -451,9 +474,9 @@ name:"Mixed GK",emoji:"🎁",questions:[
 ];
 
 
-/* ================================
+/* =========================
    EXAM LOGIC
-================================ */
+========================= */
 
 const root=document.getElementById("shubho-child-exam");
 const setScreen=root.querySelector("#setScreen");
@@ -463,6 +486,7 @@ const questionImage=root.querySelector("#questionImage");
 const optionsContainer=root.querySelector("#optionsContainer");
 const feedback=root.querySelector("#feedback");
 const nextButton=root.querySelector("#nextButton");
+const questionNumber=root.querySelector("#questionNumber");
 
 let currentSet=0;
 let currentQuestion=0;
@@ -470,181 +494,252 @@ let score=0;
 let answered=false;
 let currentOptions=[];
 let correctIndex=0;
+let answerPositions=[];
 
-/* Emoji image URL from Twemoji */
-function makeQuestionImage(emoji){
-    const code=Array.from(emoji)
-        .map(char=>char.codePointAt(0).toString(16))
-        .join("-");
-    return "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/"+code+".svg";
+
+/* REAL PHOTO URL */
+function makeQuestionImage(searchTerm,lock){
+ return "https://loremflickr.com/600/450/" +
+ encodeURIComponent(searchTerm) +
+ "?lock=" + lock;
 }
 
-/* Create all 20 set buttons */
+/* EMOJI FALLBACK */
+function makeEmojiFallback(emoji){
+ const code=Array.from(emoji)
+  .map(char=>char.codePointAt(0).toString(16))
+  .join("-");
+
+ return "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/"+code+".svg";
+}
+
+/* BALANCED ANSWER POSITIONS */
+function makeBalancedPositions(){
+ const positions=[0,1,2,3,0,1,2,3,0,1];
+
+ for(let attempt=0;attempt<100;attempt++){
+  const shuffled=[...positions];
+
+  for(let i=shuffled.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+
+  const hasRepeat=shuffled.some((value,index)=>
+   index>0 && value===shuffled[index-1]
+  );
+
+  if(!hasRepeat)return shuffled;
+ }
+
+ return [0,1,2,3,0,1,2,3,0,1];
+}
+
+
+/* CREATE SET BUTTONS */
 const setGrid=root.querySelector("#setGrid");
 
 examSets.forEach((set,index)=>{
-    const button=document.createElement("button");
-    button.className="set-button";
-    button.innerHTML=
-        `<span class="set-emoji">${set.emoji}</span>
-         Set ${index+1}<br>
-         <small>${set.name}</small>`;
-    button.addEventListener("click",()=>startSet(index));
-    setGrid.appendChild(button);
+ const button=document.createElement("button");
+ button.className="set-button";
+
+ button.innerHTML=
+  `<span class="set-emoji">${set.emoji}</span>
+   Set ${index+1}<br><small>${set.name}</small>`;
+
+ button.addEventListener("click",()=>startSet(index));
+ setGrid.appendChild(button);
 });
 
-/* Start a set */
+
+/* START SET */
 function startSet(index){
-    currentSet=index;
-    currentQuestion=0;
-    score=0;
+ currentSet=index;
+ currentQuestion=0;
+ score=0;
 
-    setScreen.classList.add("hidden");
-    resultScreen.classList.add("hidden");
-    questionScreen.classList.remove("hidden");
+ answerPositions=makeBalancedPositions();
 
-    showQuestion();
+ setScreen.classList.add("hidden");
+ resultScreen.classList.add("hidden");
+ questionScreen.classList.remove("hidden");
+
+ showQuestion();
 }
 
-/* Show question */
+
+/* SHOW QUESTION */
 function showQuestion(){
-    answered=false;
+ answered=false;
 
-    const question=examSets[currentSet].questions[currentQuestion];
+ const question=examSets[currentSet].questions[currentQuestion];
 
-    // সঠিক উত্তরটি আলাদা করা
-    const correctAnswer={
-        text:question[1][question[2]],
-        originalIndex:question[2]
-    };
+ const correctAnswer={
+  text:question[1][question[2]]
+ };
 
-    // বাকি তিনটি ভুল উত্তর
-    const wrongAnswers=question[1]
-        .map((text,index)=>({text,originalIndex:index}))
-        .filter(item=>item.originalIndex!==question[2]);
+ const wrongAnswers=question[1]
+  .filter((text,index)=>index!==question[2]);
 
-    // ভুল উত্তরগুলোর ক্রম এলোমেলো করা
-    for(let i=wrongAnswers.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [wrongAnswers[i],wrongAnswers[j]]=
-        [wrongAnswers[j],wrongAnswers[i]];
-    }
+ /* Shuffle wrong answers */
+ for(let i=wrongAnswers.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [wrongAnswers[i],wrongAnswers[j]]=
+  [wrongAnswers[j],wrongAnswers[i]];
+ }
 
-    // প্রতিটি Set-এ A, B, C, D-তে সঠিক উত্তর ভাগ করা
-    const correctPosition=(currentQuestion+currentSet)%4;
+ /* Balanced correct answer position */
+ correctIndex=answerPositions[currentQuestion];
 
-    currentOptions=[...wrongAnswers];
-    currentOptions.splice(correctPosition,0,correctAnswer);
+ currentOptions=[...wrongAnswers];
+ currentOptions.splice(correctIndex,0,correctAnswer.text);
 
-    correctIndex=correctPosition;
+ /* Load real photograph */
+ const imageLock=(currentSet+1)*100+currentQuestion+1;
 
-    questionImage.src=makeQuestionImage(question[0]);
+ questionImage.onerror=function(){
+  this.onerror=null;
+  this.src=makeEmojiFallback(question[0]);
+ };
 
-    questionNumber.textContent=`Question ${currentQuestion+1} / 10`;
+ questionImage.src=makeQuestionImage(
+  correctAnswer.text,
+  imageLock
+ );
 
-    root.querySelector("#setName").textContent=
-        `Set ${currentSet+1}: ${examSets[currentSet].name}`;
+ questionImage.alt=correctAnswer.text;
 
-    root.querySelector("#progressFill").style.width=
-        `${(currentQuestion/10)*100}%`;
+ questionNumber.textContent=
+  `Question ${currentQuestion+1} / 10`;
 
-    feedback.textContent="";
-    feedback.style.color="";
-    nextButton.disabled=true;
+ root.querySelector("#setName").textContent=
+  `Set ${currentSet+1}: ${examSets[currentSet].name}`;
 
-    nextButton.textContent=
-        currentQuestion===9 ? "See Result 🏆" : "Next Question →";
+ root.querySelector("#progressFill").style.width=
+  `${(currentQuestion/10)*100}%`;
 
-    optionsContainer.innerHTML="";
+ feedback.textContent="";
+ feedback.style.color="";
+ nextButton.disabled=true;
 
-    ["A","B","C","D"].forEach((letter,index)=>{
-        const button=document.createElement("button");
-        button.className="option-button";
+ nextButton.textContent=
+  currentQuestion===9 ? "See Result 🏆" : "Next Question →";
 
-        const letterSpan=document.createElement("span");
-        letterSpan.className="option-letter";
-        letterSpan.textContent=letter;
+ optionsContainer.innerHTML="";
 
-        button.appendChild(letterSpan);
-        button.appendChild(document.createTextNode(currentOptions[index].text));
+ ["A","B","C","D"].forEach((letter,index)=>{
+  const button=document.createElement("button");
+  button.className="option-button";
 
-        button.addEventListener("click",()=>checkAnswer(index));
+  const letterSpan=document.createElement("span");
+  letterSpan.className="option-letter";
+  letterSpan.textContent=letter;
 
-        optionsContainer.appendChild(button);
-    });
+  button.appendChild(letterSpan);
+  button.appendChild(
+   document.createTextNode(currentOptions[index])
+  );
+
+  button.addEventListener("click",()=>checkAnswer(index));
+
+  optionsContainer.appendChild(button);
+ });
 }
 
-/* Check answer */
+
+/* CHECK ANSWER */
 function checkAnswer(selectedIndex){
-    if(answered)return;
-    answered=true;
+ if(answered)return;
+ answered=true;
 
-    const buttons=optionsContainer.querySelectorAll(".option-button");
+ const buttons=optionsContainer.querySelectorAll(".option-button");
 
-    buttons.forEach((button,index)=>{
-        button.disabled=true;
+ buttons.forEach((button,index)=>{
+  button.disabled=true;
 
-        if(index===correctIndex){
-            button.classList.add("correct");
-        }
+  if(index===correctIndex){
+   button.classList.add("correct");
+  }
 
-        if(index===selectedIndex && selectedIndex!==correctIndex){
-            button.classList.add("wrong");
-        }
-    });
+  if(index===selectedIndex && selectedIndex!==correctIndex){
+   button.classList.add("wrong");
+  }
+ });
 
-    if(selectedIndex===correctIndex){
-        score++;
-        feedback.textContent="🎉 Right! খুব ভালো!";
-        feedback.style.color="#16834a";
-    }else{
-        feedback.textContent="❌ Wrong! সঠিক উত্তরটি সবুজ রঙে দেখানো হয়েছে।";
-        feedback.style.color="#d73535";
-    }
+ if(selectedIndex===correctIndex){
+  score++;
+  feedback.textContent="🎉 Right! খুব ভালো!";
+  feedback.style.color="#16834a";
+ }else{
+  feedback.textContent="❌ Wrong! সঠিক উত্তরটি সবুজ রঙে দেখানো হয়েছে।";
+  feedback.style.color="#d73535";
+ }
 
-    nextButton.disabled=false;
+ nextButton.disabled=false;
 }
-/* Show result */
+
+
+/* NEXT QUESTION */
+nextButton.addEventListener("click",()=>{
+ if(!answered)return;
+
+ if(currentQuestion<9){
+  currentQuestion++;
+  showQuestion();
+ }else{
+  showResult();
+ }
+});
+
+
+/* SHOW RESULT */
 function showResult(){
-    questionScreen.classList.add("hidden");
-    resultScreen.classList.remove("hidden");
+ questionScreen.classList.add("hidden");
+ resultScreen.classList.remove("hidden");
 
-    root.querySelector("#progressFill").style.width="100%";
-    root.querySelector("#resultScore").textContent=`${score} / 10`;
+ root.querySelector("#progressFill").style.width="100%";
+ root.querySelector("#resultScore").textContent=`${score} / 10`;
 
-    let emoji="🌟";
-    let message="খুব ভালো চেষ্টা! আবার খেলো।";
+ let emoji="🌟";
+ let message="খুব ভালো চেষ্টা! আবার খেলো।";
 
-    if(score===10){
-        emoji="🏆";
-        message="অসাধারণ! তুমি সব প্রশ্নের সঠিক উত্তর দিয়েছ!";
-    }else if(score>=7){
-        emoji="🥇";
-        message="দারুণ! তুমি খুব ভালো করেছ!";
-    }else if(score>=4){
-        emoji="👏";
-        message="বাহ! আরও একটু অনুশীলন করো।";
-    }
+ if(score===10){
+  emoji="🏆";
+  message="অসাধারণ! তুমি সব প্রশ্নের সঠিক উত্তর দিয়েছ!";
+ }else if(score>=7){
+  emoji="🥇";
+  message="দারুণ! তুমি খুব ভালো করেছ!";
+ }else if(score>=4){
+  emoji="👏";
+  message="বাহ! আরও একটু অনুশীলন করো।";
+ }
 
-    root.querySelector("#resultEmoji").textContent=emoji;
-    root.querySelector("#resultMessage").textContent=message;
+ root.querySelector("#resultEmoji").textContent=emoji;
+ root.querySelector("#resultMessage").textContent=message;
 }
 
-/* Retry same set */
+
+/* RETRY SAME SET */
 root.querySelector("#retryButton").addEventListener("click",()=>{
-    currentQuestion=0;
-    score=0;
-    resultScreen.classList.add("hidden");
-    questionScreen.classList.remove("hidden");
-    showQuestion();
+ currentQuestion=0;
+ score=0;
+
+ answerPositions=makeBalancedPositions();
+
+ resultScreen.classList.add("hidden");
+ questionScreen.classList.remove("hidden");
+
+ showQuestion();
 });
 
-/* Select another set */
+
+/* SELECT ANOTHER SET */
 root.querySelector("#homeButton").addEventListener("click",()=>{
-    resultScreen.classList.add("hidden");
-    questionScreen.classList.add("hidden");
-    setScreen.classList.remove("hidden");
+ resultScreen.classList.add("hidden");
+ questionScreen.classList.add("hidden");
+ setScreen.classList.remove("hidden");
 });
+
 </script>
 </body>
 </html>
